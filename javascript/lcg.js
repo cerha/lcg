@@ -1109,12 +1109,13 @@ lcg.PopupMenu = class extends lcg.PopupMenuBase {
     _cmd_activate(event, item) {
         if (item.closest('li').hasClass('active')) {
             this.dismiss()
-            this._run_callback(event, item)
-            if (!event.isPropagationStopped()) {
-                let uri = item[0]._lcg_popup_menu_item_spec.uri
-                if (uri) {
-                    self.location = uri
-                }
+            // The same as for a click (see '_on_item_click()').  The event
+            // propagation is always stopped by the key handler, so it can't
+            // tell whether the callback wanted to prevent following the uri.
+            let result = this._run_callback(event, item)
+            let uri = item[0]._lcg_popup_menu_item_spec.uri
+            if (uri && result !== false) {
+                self.location = uri
             }
         }
     }

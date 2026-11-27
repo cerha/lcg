@@ -4,6 +4,14 @@ All notable user visible changes to LCG.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
+## Unreleased
+
+### HTML
+
+#### Accessibility
+- Choosing an item of a popup menu by Enter or Space follows its link (such
+  as switching the language); it only closed the menu.
+
 ## 0.9.5 (2026-11-26)
 
 ### Common

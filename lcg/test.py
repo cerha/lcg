@@ -38,6 +38,7 @@ translation_path = [os.path.join(os.path.normpath(os.path.dirname(__file__)),
                                  'assets', 'translations')]
 
 import lcg
+import lcg.testing
 try:
     import playwright.sync_api
 except ImportError:
@@ -2812,3 +2813,22 @@ class TestNotebookInBrowser:
             ['false', 'true', 'false']
         assert [tabs.nth(i).get_attribute('tabindex') for i in range(3)] == ['-1', '0', '-1']
         assert [pages.nth(i).is_visible() for i in range(3)] == [False, True, False]
+
+
+@pytest.mark.browser
+class TestPopupMenuInBrowser:
+
+    def test_keyboard_activation_follows_uri(self, load_content):
+        page = load_content(lcg.Container((
+            lcg.PopupMenuCtrl('Menu', [lcg.PopupMenuItem('First', uri='#first'),
+                                       lcg.PopupMenuItem('Second', uri='#second')]),
+        )), resource_dirs=browser_resource_dirs)
+        page.locator('.popup-menu-ctrl-widget .invoke-menu').focus()
+        page.keyboard.press('Enter')
+        items = page.locator('.popup-menu-widget li a')
+        playwright.sync_api.expect(items.first).to_be_focused()
+        page.keyboard.press('ArrowDown')
+        playwright.sync_api.expect(items.nth(1)).to_be_focused()
+        page.keyboard.press('Enter')
+        playwright.sync_api.expect(page).to_have_url(lcg.testing.BASE_URI + '#second')
+
