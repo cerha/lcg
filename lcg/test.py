@@ -2861,3 +2861,38 @@ class TestLandingInBrowser:
         page.wait_for_timeout(1000)
         playwright.sync_api.expect(page.locator('#field')).to_be_focused()
 
+
+@pytest.mark.browser
+class TestForcedColorsInBrowser:
+
+    @pytest.fixture(autouse=True)
+    def _skip_without_forced_colors(self, browser_name):
+        if browser_name == 'webkit':
+            # Safari doesn't implement the forced colors mode.
+            pytest.skip("Forced colors not supported")
+
+    def _load(self, load_content):
+        page = load_content(lcg.Container((
+            lcg.Dropdown('Letters', [lcg.link('#a', 'Alpha')], id='letters'),
+            lcg.HtmlContent('<a href="#x" id="link"><span class="icon search-icon"></span>'
+                            '<span class="icon info-icon"></span>Search</a>'),
+        )), resource_dirs=browser_resource_dirs + (
+            os.path.join(os.path.dirname(__file__), '..', 'resources', 'css'),
+        ))
+        page.emulate_media(forced_colors='active')
+        return page
+
+    def _style(self, page, selector, prop):
+        return page.locator(selector).evaluate('(e, p) => getComputedStyle(e)[p]', prop)
+
+    def test_icons_follow_the_text_color(self, load_content):
+        # The icons are SVG masks filled by the background color, which the
+        # forced colors mode replaces by the system background color.
+        page = self._load(load_content)
+        assert self._style(page, '#link .search-icon', 'forcedColorAdjust') == 'preserve-parent-color'
+        assert self._style(page, '#link .search-icon', 'backgroundColor') == \
+            self._style(page, '#link', 'color')
+        canvas = page.evaluate('() => { const e = document.createElement("div");'
+                               ' e.style.backgroundColor = "Canvas"; document.body.append(e);'
+                               ' return getComputedStyle(e).backgroundColor; }')
+        assert self._style(page, '#link .info-icon', 'backgroundColor') != canvas

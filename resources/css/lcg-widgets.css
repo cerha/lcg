@@ -144,6 +144,10 @@
     height: 1em;
     vertical-align: -.15em;
     background-color: currentColor;
+    /* The forced colors mode would replace the background color by the system
+       background, which would make the icon invisible.  The icon keeps
+       following the text color, which is forced to the system one. */
+    forced-color-adjust: preserve-parent-color;
     -webkit-mask: center / contain no-repeat;
     mask: center / contain no-repeat;
 }
@@ -409,6 +413,7 @@
        icons, see the generic icons above). */
     background: none;
     background-color: currentColor;
+    forced-color-adjust: preserve-parent-color;
     -webkit-mask: center / contain no-repeat;
     mask: center / contain no-repeat;
     -webkit-mask-image: var(--lcg-dot-icon);
@@ -455,6 +460,7 @@
     /* Expand: a plus sign. */
     background: none;
     background-color: currentColor;
+    forced-color-adjust: preserve-parent-color;
     -webkit-mask: center / contain no-repeat;
     mask: center / contain no-repeat;
     -webkit-mask-image: var(--lcg-expand-icon);
@@ -503,6 +509,7 @@
     /* Expand all: a right pointing triangle. */
     background: none;
     background-color: currentColor;
+    forced-color-adjust: preserve-parent-color;
     -webkit-mask: center / contain no-repeat;
     mask: center / contain no-repeat;
     -webkit-mask-image: var(--lcg-triangle-right-icon);
@@ -674,6 +681,7 @@
     height: 100%;
     background: none;
     background-color: currentColor;
+    forced-color-adjust: preserve-parent-color;
     -webkit-mask: center / contain no-repeat;
     mask: center / contain no-repeat;
     -webkit-mask-image: var(--lcg-close-icon);
@@ -792,6 +800,7 @@
     /* Expand: a right pointing triangle. */
     background: none;
     background-color: currentColor;
+    forced-color-adjust: preserve-parent-color;
     -webkit-mask: center / contain no-repeat;
     mask: center / contain no-repeat;
     -webkit-mask-image: var(--lcg-triangle-right-icon);
@@ -873,6 +882,7 @@
     text-indent: -9999px;
     background: none;
     background-color: currentColor;
+    forced-color-adjust: preserve-parent-color;
     -webkit-mask: center / contain no-repeat;
     mask: center / contain no-repeat;
     width: 16px;
@@ -1008,4 +1018,21 @@
      * is removed as soon as the user interacts with the page, so the focus
      * indication appears normally when the user navigates by keyboard. */
     outline: none;
+}
+
+/* Forced colors mode (such as Windows High Contrast) */
+
+@media (forced-colors: active) {
+    .info-icon, .success-icon, .error-icon, .warning-icon {
+        /* Their own colors would be replaced by the system background. */
+        forced-color-adjust: none;
+        background-color: CanvasText;
+    }
+    .foldable-tree-widget .current .label,
+    .dropdown-widget.expanded > .dropdown-panel a[aria-current="true"],
+    .notebook-widget li.notebook-tab a.current {
+        /* The background distinguishing the current item is lost. */
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
 }

@@ -22,6 +22,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   first link of the page.
 - Choosing an item of a popup menu by Enter or Space follows its link (such
   as switching the language); it only closed the menu.
+- The icons stay visible in the forced colors mode (such as Windows High
+  Contrast), where they disappeared, and the current item of menus,
+  dropdowns and notebooks is outlined there, as its background is lost.
 
 ## 0.9.5 (2026-11-26)
 
