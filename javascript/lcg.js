@@ -2195,6 +2195,15 @@ lcg.Landing = class {
             }
         }
         document.addEventListener('keydown', this._early_tab, true)
+        // Only the user's own input counts as moving the focus before landing.
+        // VoiceOver in Safari may focus the first element of the page on load
+        // by itself (when the keyboard focus follows its cursor), which must
+        // not prevent landing.
+        this._user_input = false
+        for (let type of ['keydown', 'mousedown', 'pointerdown', 'touchstart']) {
+            document.addEventListener(type, () => { this._user_input = true },
+                                      {capture: true, once: true})
+        }
         $(() => this._init())
     }
 
@@ -2258,9 +2267,10 @@ lcg.Landing = class {
         // The browser focuses the 'autofocus' element itself, so that doesn't
         // count as the user's move.  Neither does the target focused already,
         // as the browser also focuses the target of the URL fragment when it
-        // becomes focusable (such as the found record of a list).
+        // becomes focusable (such as the found record of a list), nor any
+        // focus moved without the user's input (see the constructor).
         if (target && (!active || active === document.body || active === autofocus
-                       || active === target)) {
+                       || active === target || !this._user_input)) {
             if (active) {
                 // Focus the target (even if focused already) after attaching
                 // the messages for the screen reader to announce them.

@@ -2849,3 +2849,24 @@ class TestLandingInBrowser:
         page.keyboard.press('Tab')
         playwright.sync_api.expect(page.locator('#after')).to_be_focused()
 
+    def _load(self, load_content):
+        return load_content(lcg.Container((
+            lcg.Dropdown('Menu', [lcg.link('#a', 'Alpha')], id='menu'),
+            lcg.HtmlContent('<input id="field" aria-label="Field"/>'
+                            '<h1 id="landing-target" tabindex="-1">Heading</h1>'
+                            '<script>lcg.landing.focus("landing-target")</script>'),
+        )), resource_dirs=browser_resource_dirs)
+
+    def test_focus_moved_without_user_input(self, load_content):
+        # VoiceOver in Safari may focus the first element on page load by
+        # itself.  That must not prevent landing.
+        page = self._load(load_content)
+        page.locator('#menu .dropdown-toggle').evaluate('e => e.focus()')
+        playwright.sync_api.expect(page.locator('#landing-target')).to_be_focused()
+
+    def test_focus_moved_by_the_user(self, load_content):
+        page = self._load(load_content)
+        page.locator('#field').click()
+        page.wait_for_timeout(1000)
+        playwright.sync_api.expect(page.locator('#field')).to_be_focused()
+
