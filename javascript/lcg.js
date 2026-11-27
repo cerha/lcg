@@ -2180,20 +2180,44 @@ lcg.Landing = class {
         this._regions = null
         this._queue = {status: [], alert: []}
         this._counter = 0
+        // The user pressing Tab before landing would start from the top of the
+        // page and the focus would then stay there (moved by the user), so
+        // such a Tab lands at once and its default action continues from the
+        // landed element.  Registered right away, as the initialization
+        // below only runs after the document is ready.  Only when a candidate
+        // is registered already, as the focus would otherwise be moved by the
+        // candidates registered after landing.
+        this._early_tab = event => {
+            if (event.key === 'Tab' && !event.ctrlKey && !event.altKey && !event.metaKey
+                && !this._landed && this._candidates.length) {
+                this._init_regions()
+                this._land(true)
+            }
+        }
+        document.addEventListener('keydown', this._early_tab, true)
         $(() => this._init())
     }
 
-    async _init() {
-        this._regions = {
-            status: this._hidden_element('role', 'status'),
-            alert: this._hidden_element('role', 'alert'),
+    _init_regions() {
+        if (!this._regions) {
+            this._regions = {
+                status: this._hidden_element('role', 'status'),
+                alert: this._hidden_element('role', 'alert'),
+            }
         }
+    }
+
+    async _init() {
+        this._init_regions()
         await new Promise(resolve => setTimeout(resolve, this._DELAY))
         await Promise.race([
             Promise.allSettled(this._deferred),
             new Promise(resolve => setTimeout(resolve, this._MAX_DEFER - this._DELAY)),
         ])
-        this._land()
+        document.removeEventListener('keydown', this._early_tab, true)
+        if (!this._landed) {
+            this._land()
+        }
     }
 
     _hidden_element(...attr) {
@@ -2204,7 +2228,10 @@ lcg.Landing = class {
         }).appendTo(document.body)
     }
 
-    _land() {
+    _land(early = false) {
+        // If 'early', the Tab key moves the focus on right after landing, so
+        // the messages are announced through the live region rather than as
+        // the description of the landed element.
         this._landed = true
         let autofocus = document.querySelector('[autofocus]')
         if (autofocus) {
@@ -2239,10 +2266,15 @@ lcg.Landing = class {
                 // the messages for the screen reader to announce them.
                 active.blur()
             }
-            if (messages.length) {
+            if (messages.length && !early) {
                 this._describe(target, messages.map(m => m.message))
             }
             this._focus(target)
+            if (early) {
+                for (let m of messages) {
+                    this._announce(m.message, m.alert)
+                }
+            }
         } else {
             for (let m of messages) {
                 this._announce(m.message, m.alert)

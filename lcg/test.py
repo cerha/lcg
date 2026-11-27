@@ -2832,3 +2832,20 @@ class TestPopupMenuInBrowser:
         page.keyboard.press('Enter')
         playwright.sync_api.expect(page).to_have_url(lcg.testing.BASE_URI + '#second')
 
+
+@pytest.mark.browser
+class TestLandingInBrowser:
+
+    def test_early_tab_continues_from_the_landing_target(self, load_content):
+        # The landing is delayed (see lcg.Landing), but the user may press Tab
+        # before.  The Tab must continue from the landing target, not from the
+        # top of the page.
+        page = load_content(lcg.Container((
+            lcg.Dropdown('Menu', [lcg.link('#a', 'Alpha')], id='menu'),
+            lcg.HtmlContent('<h1 id="landing-target" tabindex="-1">Heading</h1>'
+                            '<input id="after" aria-label="After"/>'
+                            '<script>lcg.landing.focus("landing-target")</script>'),
+        )), resource_dirs=browser_resource_dirs)
+        page.keyboard.press('Tab')
+        playwright.sync_api.expect(page.locator('#after')).to_be_focused()
+

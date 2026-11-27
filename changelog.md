@@ -9,6 +9,10 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ### HTML
 
 #### Accessibility
+- Tab pressed shortly after the page loads, before the focus lands on the
+  main heading or another landing target (see `lcg.Landing`), continues from
+  that target.  It started from the top of the page and the focus then
+  stayed there, so fast keyboard users missed the landing.
 - Choosing an item of a popup menu by Enter or Space follows its link (such
   as switching the language); it only closed the menu.
 
