@@ -7,6 +7,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ## Unreleased
 
 ### HTML
+- `DropdownSelection` no longer supports the secondary choices left out
+  without JavaScript (the fourth item of the choices), as no application
+  needs them.
 
 #### Accessibility
 - Tab pressed shortly after the page loads, before the focus lands on the
