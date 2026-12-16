@@ -1496,6 +1496,85 @@ class ImsExport(unittest.TestCase):
         assert manifest[:19] == '<?xml version="1.0"'
 
 
+class TestMarkdownExport:
+
+    def _export(self, text, title='Title'):
+        node = lcg.ContentNode('test', title=title,
+                               content=lcg.Container(lcg.Parser().parse(text)))
+        exporter = lcg.MarkdownExporter()
+        return exporter.export(exporter.context(node, None))
+
+    def test_inline(self):
+        assert self._export("A *b* /c/ =d_e= [http://x.cz link] [http://y.cz].") == (
+            '# Title\n\nA **b** *c* `d_e` [link](http://x.cz) [http://y.cz](http://y.cz).\n'
+        )
+
+    def test_inline_spaces(self):
+        node = lcg.ContentNode('test', title='T', content=lcg.p(
+            'a', lcg.strong(' b '), 'c', lcg.em(' '), lcg.code('x`y'),
+        ))
+        exporter = lcg.MarkdownExporter()
+        assert exporter.export(exporter.context(node, None)) == '# T\n\na **b** c ``x`y``\n'
+
+    def test_escape(self):
+        node = lcg.ContentNode('test', title='T', content=lcg.p("a * b [c] <d> e|f \\g"))
+        exporter = lcg.MarkdownExporter()
+        assert exporter.export(exporter.context(node, None)) == (
+            '# T\n\na \\* b \\[c\\] \\<d> e\\|f \\\\g\n'
+        )
+
+    def test_sections(self):
+        assert self._export("= A =\n\nx\n\n== B ==\n\ny\n\n= C =\n\nz") == (
+            '# Title\n\n## A\n\nx\n\n### B\n\ny\n\n## C\n\nz\n'
+        )
+
+    def test_lists(self):
+        assert self._export(" * a\n   continued\n   * nested\n   * nested 2\n"
+                            " * b\n\n 1. one\n 2. two") == (
+            '# Title\n\n'
+            '- a continued\n  - nested\n  - nested 2\n- b\n\n'
+            '1. one\n2. two\n'
+        )
+
+    def test_blocks_after_inline(self):
+        node = lcg.ContentNode('test', title='T', content=lcg.dl((
+            ('a', ('Text.', lcg.p('Paragraph.'), lcg.ul(('x', 'y')))),
+        )))
+        exporter = lcg.MarkdownExporter()
+        assert exporter.export(exporter.context(node, None)) == (
+            '# T\n\n- **a**: Text.\n\n  Paragraph.\n\n  - x\n  - y\n'
+        )
+
+    def test_definitions(self):
+        assert self._export(":Label:: Value\n:Other:: x\n\nTerm\n  Definition") == (
+            '# Title\n\n'
+            '- **Label:** Value\n- **Other:** x\n\n'
+            '- **Term**: Definition\n'
+        )
+
+    def test_alerts(self):
+        assert self._export(">> .tip\nA tip.\n\nMore.\n<<\n\n"
+                            ">> .warning \"Beware\"\nDanger.\n<<\n\n"
+                            ">> .example\nExample.\n<<\n\n"
+                            ">> .other\nPlain.\n<<") == (
+            '# Title\n\n'
+            '> [!TIP]\n> A tip.\n>\n> More.\n\n'
+            '> [!WARNING]\n> **Beware**\n>\n> Danger.\n\n'
+            '> Example.\n\n'
+            'Plain.\n'
+        )
+
+    def test_table(self):
+        assert self._export("| a | b |\n| 1 | 2 |") == (
+            '# Title\n\n|  |  |\n| --- | --- |\n| a | b |\n| 1 | 2 |\n'
+        )
+
+    def test_preformatted(self):
+        assert self._export("-----\nx *y*\n  z\n-----") == (
+            '# Title\n\n```\nx *y*\n  z\n```\n'
+        )
+
+
 @pytest.mark.skipif(not hasattr(lcg, 'BrailleExporter'), reason="Braille support not present")
 class BrailleExport(unittest.TestCase):
 

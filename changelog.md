@@ -26,6 +26,11 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   Contrast), where they disappeared, and the current item of menus,
   dropdowns and notebooks is outlined there, as its background is lost.
 
+### Other formats
+- New [`MarkdownExporter`](lcg/export/markdown.py) exporting content to
+  Markdown.  Containers named `note`, `tip`, `important`, `warning` or
+  `caution` become GitHub alerts, containers named `example` block quotes.
+
 ## 0.9.5 (2026-11-26)
 
 ### Common

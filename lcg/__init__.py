@@ -79,6 +79,7 @@ from .export.html import HtmlEscapedUnicode, HtmlGenerator, \
 from .export.epub import EpubExporter
 from .export.ims import IMSExporter
 from .export.hhp import HhpExporter
+from .export.markdown import MarkdownExporter
 
 from .export.exercises_html import ExerciseExporter, \
     MultipleChoiceQuestionsExporter, SelectionsExporter, \
