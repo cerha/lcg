@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-30 21:22+0200\n"
+"POT-Creation-Date: 2026-12-16 12:18+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Petr Topiarz <topiarz@post.cz>\n"
 "Language-Team: \n"
@@ -11,31 +11,31 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../javascript/lcg.js:1627
+#: ../javascript/lcg.js:1744
 #, python-format
 msgid "%(position)s of %(duration)s"
 msgstr ""
 
-#: ../javascript/lcg.js:1631
+#: ../javascript/lcg.js:1748
 msgid "Playback position"
 msgstr ""
 
 #. Abbreviation for a million (10 ** 6).
-#: ../lcg/plot.py:298
+#: ../lcg/plot.py:295
 msgid "mil."
 msgstr ""
 
 #. Abbreviation for a billion (10 ** 9).
-#: ../lcg/plot.py:300
+#: ../lcg/plot.py:297
 msgid "bil."
 msgstr ""
 
 #. Abbreviation for a trillion (10 ** 12).
-#: ../lcg/plot.py:302
+#: ../lcg/plot.py:299
 msgid "tril."
 msgstr ""
 
-#: ../lcg/resources.py:383
+#: ../lcg/resources.py:365
 #, python-format
 msgid "Resource file not found: %(filename)s %(search_path)s"
 msgstr ""
@@ -46,567 +46,567 @@ msgstr ""
 #. exotic, that a proper translation may even not exist in your language.
 #. Please, copy the untranslated string into the translation field in such
 #. cases to distinguish the "not yet" and "not to be" translated entries.
-#: ../lcg/util.py:167
+#: ../lcg/util.py:163
 msgid "Afar"
 msgstr ""
 
-#: ../lcg/util.py:168
+#: ../lcg/util.py:164
 msgid "Abkhazian"
 msgstr ""
 
-#: ../lcg/util.py:169
+#: ../lcg/util.py:165
 msgid "Afrikaans"
 msgstr "Afrykański"
 
-#: ../lcg/util.py:170
+#: ../lcg/util.py:166
 msgid "Amharic"
 msgstr ""
 
-#: ../lcg/util.py:171
+#: ../lcg/util.py:167
 msgid "Arabic"
 msgstr "Arabski"
 
-#: ../lcg/util.py:172
+#: ../lcg/util.py:168
 msgid "Assamese"
 msgstr ""
 
-#: ../lcg/util.py:173
+#: ../lcg/util.py:169
 msgid "Aymara"
 msgstr ""
 
-#: ../lcg/util.py:174
+#: ../lcg/util.py:170
 msgid "Azerbaijani"
 msgstr ""
 
-#: ../lcg/util.py:175
+#: ../lcg/util.py:171
 msgid "Bashkir"
 msgstr ""
 
-#: ../lcg/util.py:176
+#: ../lcg/util.py:172
 msgid "Byelorussian"
 msgstr ""
 
-#: ../lcg/util.py:177
+#: ../lcg/util.py:173
 msgid "Bulgarian"
 msgstr "Bułgarski"
 
-#: ../lcg/util.py:178
+#: ../lcg/util.py:174
 msgid "Bihari"
 msgstr ""
 
-#: ../lcg/util.py:179
+#: ../lcg/util.py:175
 msgid "Bislama"
 msgstr ""
 
-#: ../lcg/util.py:180
+#: ../lcg/util.py:176
 msgid "Bengali"
 msgstr ""
 
-#: ../lcg/util.py:181
+#: ../lcg/util.py:177
 msgid "Tibetan"
 msgstr ""
 
-#: ../lcg/util.py:182
+#: ../lcg/util.py:178
 msgid "Breton"
 msgstr ""
 
-#: ../lcg/util.py:183
+#: ../lcg/util.py:179
 msgid "Catalan"
 msgstr "Kataloński"
 
-#: ../lcg/util.py:184
+#: ../lcg/util.py:180
 msgid "Corsican"
 msgstr "Korsykański"
 
-#: ../lcg/util.py:185
+#: ../lcg/util.py:181
 msgid "Czech"
 msgstr "Czeski"
 
-#: ../lcg/util.py:186
+#: ../lcg/util.py:182
 msgid "Welsh"
 msgstr ""
 
-#: ../lcg/util.py:187
+#: ../lcg/util.py:183
 msgid "Danish"
 msgstr "Duński"
 
-#: ../lcg/util.py:188
+#: ../lcg/util.py:184
 msgid "German"
 msgstr "Niemiecki"
 
-#: ../lcg/util.py:189
+#: ../lcg/util.py:185
 msgid "Bhutani"
 msgstr ""
 
-#: ../lcg/util.py:190
+#: ../lcg/util.py:186
 msgid "Greek"
 msgstr "Grecki"
 
-#: ../lcg/util.py:191
+#: ../lcg/util.py:187
 msgid "English"
 msgstr "Angielski"
 
-#: ../lcg/util.py:192
+#: ../lcg/util.py:188
 msgid "Esperanto"
 msgstr ""
 
-#: ../lcg/util.py:193
+#: ../lcg/util.py:189
 msgid "Spanish"
 msgstr "Hiszpański"
 
-#: ../lcg/util.py:194
+#: ../lcg/util.py:190
 msgid "Estonian"
 msgstr "Estoński"
 
-#: ../lcg/util.py:195
+#: ../lcg/util.py:191
 msgid "Basque"
 msgstr "Baskijski"
 
-#: ../lcg/util.py:196
+#: ../lcg/util.py:192
 msgid "Persian"
 msgstr ""
 
-#: ../lcg/util.py:197
+#: ../lcg/util.py:193
 msgid "Finnish"
 msgstr "Fiński"
 
-#: ../lcg/util.py:198 ../lcg/util.py:396
+#: ../lcg/util.py:194 ../lcg/util.py:392
 msgid "Fiji"
 msgstr ""
 
-#: ../lcg/util.py:199
+#: ../lcg/util.py:195
 #, fuzzy
 msgid "Faroese"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:200
+#: ../lcg/util.py:196
 msgid "French"
 msgstr "Francuski"
 
-#: ../lcg/util.py:201
+#: ../lcg/util.py:197
 msgid "Frisian"
 msgstr ""
 
-#: ../lcg/util.py:202
+#: ../lcg/util.py:198
 msgid "Irish"
 msgstr "Szkocki"
 
-#: ../lcg/util.py:203
+#: ../lcg/util.py:199
 msgid "Scots Gaelic"
 msgstr ""
 
-#: ../lcg/util.py:204
+#: ../lcg/util.py:200
 msgid "Galician"
 msgstr "Galicyjski"
 
-#: ../lcg/util.py:205
+#: ../lcg/util.py:201
 msgid "Guarani"
 msgstr ""
 
-#: ../lcg/util.py:206
+#: ../lcg/util.py:202
 msgid "Gujarati"
 msgstr ""
 
-#: ../lcg/util.py:207
+#: ../lcg/util.py:203
 msgid "Hausa"
 msgstr ""
 
-#: ../lcg/util.py:208
+#: ../lcg/util.py:204
 msgid "Hebrew"
 msgstr ""
 
-#: ../lcg/util.py:209
+#: ../lcg/util.py:205
 msgid "Hindi"
 msgstr "Hindi"
 
-#: ../lcg/util.py:210
+#: ../lcg/util.py:206
 msgid "Croatian"
 msgstr "Chorwacki"
 
-#: ../lcg/util.py:211
+#: ../lcg/util.py:207
 msgid "Hungarian"
 msgstr "Węgierski"
 
-#: ../lcg/util.py:212
+#: ../lcg/util.py:208
 #, fuzzy
 msgid "Armenian"
 msgstr "Rumuński"
 
-#: ../lcg/util.py:213
+#: ../lcg/util.py:209
 msgid "Interlingua"
 msgstr ""
 
-#: ../lcg/util.py:214
+#: ../lcg/util.py:210
 msgid "Indonesian"
 msgstr ""
 
-#: ../lcg/util.py:215
+#: ../lcg/util.py:211
 msgid "Interlingue"
 msgstr ""
 
-#: ../lcg/util.py:216
+#: ../lcg/util.py:212
 msgid "Inupiak"
 msgstr ""
 
-#: ../lcg/util.py:217
+#: ../lcg/util.py:213
 msgid "Icelandic"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:218
+#: ../lcg/util.py:214
 msgid "Italian"
 msgstr "Włoski"
 
-#: ../lcg/util.py:219
+#: ../lcg/util.py:215
 msgid "Inuktitut"
 msgstr ""
 
-#: ../lcg/util.py:220
+#: ../lcg/util.py:216
 msgid "Japanese"
 msgstr "Japoński"
 
-#: ../lcg/util.py:221
+#: ../lcg/util.py:217
 #, fuzzy
 msgid "Javanese"
 msgstr "Japoński"
 
-#: ../lcg/util.py:222
+#: ../lcg/util.py:218
 msgid "Georgian"
 msgstr "Gruziński"
 
-#: ../lcg/util.py:223
+#: ../lcg/util.py:219
 msgid "Kazakh"
 msgstr ""
 
-#: ../lcg/util.py:224
+#: ../lcg/util.py:220
 #, fuzzy
 msgid "Greenlandic"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:225
+#: ../lcg/util.py:221
 msgid "Cambodian"
 msgstr ""
 
-#: ../lcg/util.py:226
+#: ../lcg/util.py:222
 msgid "Kannada"
 msgstr ""
 
-#: ../lcg/util.py:227
+#: ../lcg/util.py:223
 msgid "Korean"
 msgstr "Koreański"
 
-#: ../lcg/util.py:228
+#: ../lcg/util.py:224
 msgid "Kashmiri"
 msgstr ""
 
-#: ../lcg/util.py:229
+#: ../lcg/util.py:225
 msgid "Kurdish"
 msgstr "Kurdyjski"
 
-#: ../lcg/util.py:230
+#: ../lcg/util.py:226
 msgid "Kirghiz"
 msgstr ""
 
-#: ../lcg/util.py:231
+#: ../lcg/util.py:227
 msgid "Latin"
 msgstr ""
 
-#: ../lcg/util.py:232
+#: ../lcg/util.py:228
 msgid "Lingala"
 msgstr ""
 
-#: ../lcg/util.py:233
+#: ../lcg/util.py:229
 msgid "Laothian"
 msgstr ""
 
-#: ../lcg/util.py:234
+#: ../lcg/util.py:230
 msgid "Lithuanian"
 msgstr ""
 
-#: ../lcg/util.py:235
+#: ../lcg/util.py:231
 msgid "Latvian, Lettish"
 msgstr ""
 
-#: ../lcg/util.py:236
+#: ../lcg/util.py:232
 msgid "Malagasy"
 msgstr ""
 
-#: ../lcg/util.py:237
+#: ../lcg/util.py:233
 msgid "Maori"
 msgstr ""
 
-#: ../lcg/util.py:238
+#: ../lcg/util.py:234
 msgid "Macedonian"
 msgstr "Macedoński"
 
-#: ../lcg/util.py:239
+#: ../lcg/util.py:235
 msgid "Malayalam"
 msgstr ""
 
-#: ../lcg/util.py:240
+#: ../lcg/util.py:236
 msgid "Mongolian"
 msgstr ""
 
-#: ../lcg/util.py:241
+#: ../lcg/util.py:237
 msgid "Moldavian"
 msgstr "Mołdawski"
 
-#: ../lcg/util.py:242
+#: ../lcg/util.py:238
 msgid "Marathi"
 msgstr ""
 
-#: ../lcg/util.py:243
+#: ../lcg/util.py:239
 msgid "Malay"
 msgstr ""
 
-#: ../lcg/util.py:244
+#: ../lcg/util.py:240
 msgid "Maltese"
 msgstr ""
 
-#: ../lcg/util.py:245
+#: ../lcg/util.py:241
 msgid "Burmese"
 msgstr ""
 
-#: ../lcg/util.py:246 ../lcg/util.py:494
+#: ../lcg/util.py:242 ../lcg/util.py:490
 msgid "Nauru"
 msgstr ""
 
-#: ../lcg/util.py:247
+#: ../lcg/util.py:243
 msgid "Nepali"
 msgstr ""
 
-#: ../lcg/util.py:248
+#: ../lcg/util.py:244
 msgid "Dutch"
 msgstr "Niderlandzki"
 
-#: ../lcg/util.py:249
+#: ../lcg/util.py:245
 msgid "Norwegian"
 msgstr "Norweski"
 
-#: ../lcg/util.py:250
+#: ../lcg/util.py:246
 msgid "Occitan"
 msgstr ""
 
-#: ../lcg/util.py:251
+#: ../lcg/util.py:247
 msgid "(Afan) Oromo"
 msgstr ""
 
-#: ../lcg/util.py:252
+#: ../lcg/util.py:248
 msgid "Oriya"
 msgstr ""
 
-#: ../lcg/util.py:253
+#: ../lcg/util.py:249
 msgid "Punjabi"
 msgstr ""
 
-#: ../lcg/util.py:254
+#: ../lcg/util.py:250
 msgid "Polish"
 msgstr "Polski"
 
-#: ../lcg/util.py:255
+#: ../lcg/util.py:251
 msgid "Pashto, Pushto"
 msgstr ""
 
-#: ../lcg/util.py:256
+#: ../lcg/util.py:252
 msgid "Portuguese"
 msgstr "Portugalski"
 
-#: ../lcg/util.py:257
+#: ../lcg/util.py:253
 msgid "Quechua"
 msgstr ""
 
-#: ../lcg/util.py:258
+#: ../lcg/util.py:254
 msgid "Rhaeto-Romance"
 msgstr ""
 
-#: ../lcg/util.py:259
+#: ../lcg/util.py:255
 msgid "Kirundi"
 msgstr ""
 
-#: ../lcg/util.py:260
+#: ../lcg/util.py:256
 msgid "Romanian"
 msgstr "Rumuński"
 
-#: ../lcg/util.py:261
+#: ../lcg/util.py:257
 msgid "Russian"
 msgstr ""
 
-#: ../lcg/util.py:262
+#: ../lcg/util.py:258
 msgid "Kinyarwanda"
 msgstr ""
 
-#: ../lcg/util.py:263
+#: ../lcg/util.py:259
 msgid "Sanskrit"
 msgstr ""
 
-#: ../lcg/util.py:264
+#: ../lcg/util.py:260
 msgid "Sindhi"
 msgstr ""
 
-#: ../lcg/util.py:265
+#: ../lcg/util.py:261
 msgid "Sangho"
 msgstr ""
 
-#: ../lcg/util.py:266
+#: ../lcg/util.py:262
 #, fuzzy
 msgid "Serbo-Croatian"
 msgstr "Chorwacki"
 
-#: ../lcg/util.py:267
+#: ../lcg/util.py:263
 msgid "Sinhalese"
 msgstr ""
 
-#: ../lcg/util.py:268
+#: ../lcg/util.py:264
 msgid "Slovak"
 msgstr "Słowacki"
 
-#: ../lcg/util.py:269
+#: ../lcg/util.py:265
 msgid "Slovenian"
 msgstr "Słoweński"
 
-#: ../lcg/util.py:270
+#: ../lcg/util.py:266
 msgid "Samoan"
 msgstr ""
 
-#: ../lcg/util.py:271
+#: ../lcg/util.py:267
 msgid "Shona"
 msgstr ""
 
-#: ../lcg/util.py:272
+#: ../lcg/util.py:268
 msgid "Somali"
 msgstr ""
 
-#: ../lcg/util.py:273
+#: ../lcg/util.py:269
 msgid "Albanian"
 msgstr "Albański"
 
-#: ../lcg/util.py:274
+#: ../lcg/util.py:270
 msgid "Serbian"
 msgstr "Serbski"
 
-#: ../lcg/util.py:275
+#: ../lcg/util.py:271
 msgid "Siswati"
 msgstr ""
 
-#: ../lcg/util.py:276
+#: ../lcg/util.py:272
 msgid "Sesotho"
 msgstr ""
 
-#: ../lcg/util.py:277
+#: ../lcg/util.py:273
 #, fuzzy
 msgid "Sundanese"
 msgstr "Niedziela"
 
-#: ../lcg/util.py:278
+#: ../lcg/util.py:274
 msgid "Swedish"
 msgstr "Szwedzki"
 
-#: ../lcg/util.py:279
+#: ../lcg/util.py:275
 msgid "Swahili"
 msgstr ""
 
-#: ../lcg/util.py:280
+#: ../lcg/util.py:276
 msgid "Tamil"
 msgstr ""
 
-#: ../lcg/util.py:281
+#: ../lcg/util.py:277
 msgid "Telugu"
 msgstr ""
 
-#: ../lcg/util.py:282
+#: ../lcg/util.py:278
 #, fuzzy
 msgid "Tajik"
 msgstr "Turecki"
 
-#: ../lcg/util.py:283
+#: ../lcg/util.py:279
 msgid "Thai"
 msgstr "Tajski"
 
-#: ../lcg/util.py:284
+#: ../lcg/util.py:280
 msgid "Tigrinya"
 msgstr ""
 
-#: ../lcg/util.py:285
+#: ../lcg/util.py:281
 #, fuzzy
 msgid "Turkmen"
 msgstr "Turecki"
 
-#: ../lcg/util.py:286
+#: ../lcg/util.py:282
 msgid "Tagalog"
 msgstr ""
 
-#: ../lcg/util.py:287
+#: ../lcg/util.py:283
 msgid "Setswana"
 msgstr ""
 
-#: ../lcg/util.py:288 ../lcg/util.py:549
+#: ../lcg/util.py:284 ../lcg/util.py:545
 msgid "Tonga"
 msgstr ""
 
-#: ../lcg/util.py:289
+#: ../lcg/util.py:285
 msgid "Turkish"
 msgstr "Turecki"
 
-#: ../lcg/util.py:290
+#: ../lcg/util.py:286
 msgid "Tsonga"
 msgstr ""
 
-#: ../lcg/util.py:291
+#: ../lcg/util.py:287
 msgid "Tatar"
 msgstr ""
 
-#: ../lcg/util.py:292
+#: ../lcg/util.py:288
 msgid "Twi"
 msgstr ""
 
-#: ../lcg/util.py:293
+#: ../lcg/util.py:289
 msgid "Uighur"
 msgstr ""
 
-#: ../lcg/util.py:294
+#: ../lcg/util.py:290
 msgid "Ukrainian"
 msgstr "Ukraiński"
 
-#: ../lcg/util.py:295
+#: ../lcg/util.py:291
 msgid "Urdu"
 msgstr ""
 
-#: ../lcg/util.py:296
+#: ../lcg/util.py:292
 msgid "Uzbek"
 msgstr ""
 
-#: ../lcg/util.py:297
+#: ../lcg/util.py:293
 msgid "Vietnamese"
 msgstr ""
 
-#: ../lcg/util.py:298
+#: ../lcg/util.py:294
 msgid "Volapuk"
 msgstr ""
 
-#: ../lcg/util.py:299
+#: ../lcg/util.py:295
 msgid "Wolof"
 msgstr ""
 
-#: ../lcg/util.py:300
+#: ../lcg/util.py:296
 msgid "Xhosa"
 msgstr ""
 
-#: ../lcg/util.py:301
+#: ../lcg/util.py:297
 msgid "Yiddish"
 msgstr "Jidysz"
 
-#: ../lcg/util.py:302
+#: ../lcg/util.py:298
 msgid "Yoruba"
 msgstr ""
 
-#: ../lcg/util.py:303
+#: ../lcg/util.py:299
 msgid "Zhuang"
 msgstr ""
 
-#: ../lcg/util.py:304
+#: ../lcg/util.py:300
 msgid "Chinese"
 msgstr "Chiński"
 
-#: ../lcg/util.py:305
+#: ../lcg/util.py:301
 msgid "Zulu"
 msgstr ""
 
@@ -616,1064 +616,1064 @@ msgstr ""
 #. exotic, that a proper translation may even not exist in your language.
 #. Please, copy the untranslated string into the translation field in such
 #. cases to distinguish the "not yet" and "not to be" translated entries.
-#: ../lcg/util.py:326
+#: ../lcg/util.py:322
 msgid "Andorra"
 msgstr ""
 
-#: ../lcg/util.py:327
+#: ../lcg/util.py:323
 msgid "United Arab Emirates"
 msgstr ""
 
-#: ../lcg/util.py:328
+#: ../lcg/util.py:324
 #, fuzzy
 msgid "Afghanistan"
 msgstr "Turecki"
 
-#: ../lcg/util.py:329
+#: ../lcg/util.py:325
 msgid "Antigua and Barbuda"
 msgstr ""
 
-#: ../lcg/util.py:330
+#: ../lcg/util.py:326
 msgid "Anguilla"
 msgstr ""
 
-#: ../lcg/util.py:331
+#: ../lcg/util.py:327
 #, fuzzy
 msgid "Albania"
 msgstr "Albański"
 
-#: ../lcg/util.py:332
+#: ../lcg/util.py:328
 #, fuzzy
 msgid "Armenia"
 msgstr "Rumuński"
 
-#: ../lcg/util.py:333
+#: ../lcg/util.py:329
 msgid "Angola"
 msgstr ""
 
-#: ../lcg/util.py:334
+#: ../lcg/util.py:330
 msgid "Antarctica"
 msgstr ""
 
-#: ../lcg/util.py:335
+#: ../lcg/util.py:331
 msgid "Argentina"
 msgstr ""
 
-#: ../lcg/util.py:336
+#: ../lcg/util.py:332
 msgid "American Samoa"
 msgstr ""
 
-#: ../lcg/util.py:337
+#: ../lcg/util.py:333
 #, fuzzy
 msgid "Austria"
 msgstr "Włoski"
 
-#: ../lcg/util.py:338
+#: ../lcg/util.py:334
 #, fuzzy
 msgid "Australia"
 msgstr "Włoski"
 
-#: ../lcg/util.py:339
+#: ../lcg/util.py:335
 msgid "Aruba"
 msgstr ""
 
-#: ../lcg/util.py:340
+#: ../lcg/util.py:336
 #, fuzzy
 msgid "Åland Islands"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:341
+#: ../lcg/util.py:337
 msgid "Azerbaijan"
 msgstr ""
 
-#: ../lcg/util.py:342
+#: ../lcg/util.py:338
 msgid "Bosnia and Herzegovina"
 msgstr ""
 
-#: ../lcg/util.py:343
+#: ../lcg/util.py:339
 msgid "Barbados"
 msgstr ""
 
-#: ../lcg/util.py:344
+#: ../lcg/util.py:340
 msgid "Bangladesh"
 msgstr ""
 
-#: ../lcg/util.py:345
+#: ../lcg/util.py:341
 msgid "Belgium"
 msgstr ""
 
-#: ../lcg/util.py:346
+#: ../lcg/util.py:342
 msgid "Burkina Faso"
 msgstr ""
 
-#: ../lcg/util.py:347
+#: ../lcg/util.py:343
 #, fuzzy
 msgid "Bulgaria"
 msgstr "Bułgarski"
 
-#: ../lcg/util.py:348
+#: ../lcg/util.py:344
 msgid "Bahrain"
 msgstr ""
 
-#: ../lcg/util.py:349
+#: ../lcg/util.py:345
 msgid "Burundi"
 msgstr ""
 
-#: ../lcg/util.py:350
+#: ../lcg/util.py:346
 msgid "Benin"
 msgstr ""
 
-#: ../lcg/util.py:351
+#: ../lcg/util.py:347
 msgid "Saint Barthélemy"
 msgstr ""
 
-#: ../lcg/util.py:352
+#: ../lcg/util.py:348
 msgid "Bermuda"
 msgstr ""
 
-#: ../lcg/util.py:353
+#: ../lcg/util.py:349
 msgid "Brunei Darussalam"
 msgstr ""
 
-#: ../lcg/util.py:354
+#: ../lcg/util.py:350
 msgid "Bolivia"
 msgstr ""
 
-#: ../lcg/util.py:355
+#: ../lcg/util.py:351
 msgid "Bonaire"
 msgstr ""
 
-#: ../lcg/util.py:356
+#: ../lcg/util.py:352
 msgid "Brazil"
 msgstr ""
 
-#: ../lcg/util.py:357
+#: ../lcg/util.py:353
 msgid "Bahamas"
 msgstr ""
 
-#: ../lcg/util.py:358
+#: ../lcg/util.py:354
 msgid "Bhutan"
 msgstr ""
 
-#: ../lcg/util.py:359
+#: ../lcg/util.py:355
 #, fuzzy
 msgid "Bouvet Island"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:360
+#: ../lcg/util.py:356
 msgid "Botswana"
 msgstr ""
 
-#: ../lcg/util.py:361
+#: ../lcg/util.py:357
 msgid "Belarus"
 msgstr ""
 
-#: ../lcg/util.py:362
+#: ../lcg/util.py:358
 msgid "Belize"
 msgstr ""
 
-#: ../lcg/util.py:363
+#: ../lcg/util.py:359
 msgid "Canada"
 msgstr ""
 
-#: ../lcg/util.py:364
+#: ../lcg/util.py:360
 msgid "Cocos"
 msgstr ""
 
-#: ../lcg/util.py:365 ../lcg/util.py:367
+#: ../lcg/util.py:361 ../lcg/util.py:363
 msgid "Congo"
 msgstr ""
 
-#: ../lcg/util.py:366
+#: ../lcg/util.py:362
 msgid "Central African Republic"
 msgstr ""
 
-#: ../lcg/util.py:368
+#: ../lcg/util.py:364
 #, fuzzy
 msgid "Switzerland"
 msgstr "Tajski"
 
-#: ../lcg/util.py:369
+#: ../lcg/util.py:365
 msgid "Côte d'Ivoire"
 msgstr ""
 
-#: ../lcg/util.py:370
+#: ../lcg/util.py:366
 #, fuzzy
 msgid "Cook Islands"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:371
+#: ../lcg/util.py:367
 msgid "Chile"
 msgstr ""
 
-#: ../lcg/util.py:372
+#: ../lcg/util.py:368
 msgid "Cameroon"
 msgstr ""
 
-#: ../lcg/util.py:373
+#: ../lcg/util.py:369
 #, fuzzy
 msgid "China"
 msgstr "Chiński"
 
-#: ../lcg/util.py:374
+#: ../lcg/util.py:370
 msgid "Colombia"
 msgstr ""
 
-#: ../lcg/util.py:375
+#: ../lcg/util.py:371
 msgid "Costa Rica"
 msgstr ""
 
-#: ../lcg/util.py:376
+#: ../lcg/util.py:372
 msgid "Cuba"
 msgstr ""
 
-#: ../lcg/util.py:377
+#: ../lcg/util.py:373
 msgid "Cape Verde"
 msgstr ""
 
-#: ../lcg/util.py:378
+#: ../lcg/util.py:374
 msgid "Curaçao"
 msgstr ""
 
-#: ../lcg/util.py:379
+#: ../lcg/util.py:375
 msgid "Christmas Island"
 msgstr ""
 
-#: ../lcg/util.py:380
+#: ../lcg/util.py:376
 msgid "Cyprus"
 msgstr ""
 
-#: ../lcg/util.py:381
+#: ../lcg/util.py:377
 msgid "Czech Republic"
 msgstr ""
 
-#: ../lcg/util.py:382
+#: ../lcg/util.py:378
 #, fuzzy
 msgid "Germany"
 msgstr "Niemiecki"
 
-#: ../lcg/util.py:383
+#: ../lcg/util.py:379
 msgid "Djibouti"
 msgstr ""
 
-#: ../lcg/util.py:384
+#: ../lcg/util.py:380
 msgid "Denmark"
 msgstr ""
 
-#: ../lcg/util.py:385
+#: ../lcg/util.py:381
 msgid "Dominica"
 msgstr ""
 
-#: ../lcg/util.py:386
+#: ../lcg/util.py:382
 msgid "Dominican Republic"
 msgstr ""
 
-#: ../lcg/util.py:387
+#: ../lcg/util.py:383
 msgid "Algeria"
 msgstr ""
 
-#: ../lcg/util.py:388
+#: ../lcg/util.py:384
 msgid "Ecuador"
 msgstr ""
 
-#: ../lcg/util.py:389
+#: ../lcg/util.py:385
 #, fuzzy
 msgid "Estonia"
 msgstr "Estoński"
 
-#: ../lcg/util.py:390
+#: ../lcg/util.py:386
 msgid "Egypt"
 msgstr ""
 
-#: ../lcg/util.py:391
+#: ../lcg/util.py:387
 msgid "Western Sahara"
 msgstr ""
 
-#: ../lcg/util.py:392
+#: ../lcg/util.py:388
 msgid "Eritrea"
 msgstr ""
 
-#: ../lcg/util.py:393
+#: ../lcg/util.py:389
 msgid "Spain"
 msgstr ""
 
-#: ../lcg/util.py:394
+#: ../lcg/util.py:390
 msgid "Ethiopia"
 msgstr ""
 
-#: ../lcg/util.py:395
+#: ../lcg/util.py:391
 #, fuzzy
 msgid "Finland"
 msgstr "Tajski"
 
-#: ../lcg/util.py:397
+#: ../lcg/util.py:393
 #, fuzzy
 msgid "Falkland Islands"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:398
+#: ../lcg/util.py:394
 msgid "Micronesia"
 msgstr ""
 
-#: ../lcg/util.py:399
+#: ../lcg/util.py:395
 #, fuzzy
 msgid "Faroe Islands"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:400
+#: ../lcg/util.py:396
 msgid "France"
 msgstr ""
 
-#: ../lcg/util.py:401
+#: ../lcg/util.py:397
 msgid "Gabon"
 msgstr ""
 
-#: ../lcg/util.py:402
+#: ../lcg/util.py:398
 msgid "United Kingdom"
 msgstr ""
 
-#: ../lcg/util.py:403
+#: ../lcg/util.py:399
 msgid "Grenada"
 msgstr ""
 
-#: ../lcg/util.py:404
+#: ../lcg/util.py:400
 #, fuzzy
 msgid "Georgia"
 msgstr "Gruziński"
 
-#: ../lcg/util.py:405
+#: ../lcg/util.py:401
 #, fuzzy
 msgid "French Guiana"
 msgstr "Francuski"
 
-#: ../lcg/util.py:406
+#: ../lcg/util.py:402
 msgid "Guernsey"
 msgstr ""
 
-#: ../lcg/util.py:407
+#: ../lcg/util.py:403
 msgid "Ghana"
 msgstr ""
 
-#: ../lcg/util.py:408
+#: ../lcg/util.py:404
 msgid "Gibraltar"
 msgstr ""
 
-#: ../lcg/util.py:409
+#: ../lcg/util.py:405
 #, fuzzy
 msgid "Greenland"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:410
+#: ../lcg/util.py:406
 msgid "Gambia"
 msgstr ""
 
-#: ../lcg/util.py:411
+#: ../lcg/util.py:407
 msgid "Guinea"
 msgstr ""
 
-#: ../lcg/util.py:412
+#: ../lcg/util.py:408
 msgid "Guadeloupe"
 msgstr ""
 
-#: ../lcg/util.py:413
+#: ../lcg/util.py:409
 msgid "Equatorial Guinea"
 msgstr ""
 
-#: ../lcg/util.py:414
+#: ../lcg/util.py:410
 #, fuzzy
 msgid "Greece"
 msgstr "Grecki"
 
-#: ../lcg/util.py:415
+#: ../lcg/util.py:411
 msgid "South Georgia and the South Sandwich Islands"
 msgstr ""
 
-#: ../lcg/util.py:416
+#: ../lcg/util.py:412
 msgid "Guatemala"
 msgstr ""
 
-#: ../lcg/util.py:417
+#: ../lcg/util.py:413
 msgid "Guam"
 msgstr ""
 
-#: ../lcg/util.py:418
+#: ../lcg/util.py:414
 msgid "Guinea-Bissau"
 msgstr ""
 
-#: ../lcg/util.py:419
+#: ../lcg/util.py:415
 msgid "Guyana"
 msgstr ""
 
-#: ../lcg/util.py:420
+#: ../lcg/util.py:416
 msgid "Hong Kong"
 msgstr ""
 
-#: ../lcg/util.py:421
+#: ../lcg/util.py:417
 msgid "Heard Island and McDonald Islands"
 msgstr ""
 
-#: ../lcg/util.py:422
+#: ../lcg/util.py:418
 msgid "Honduras"
 msgstr ""
 
-#: ../lcg/util.py:423
+#: ../lcg/util.py:419
 #, fuzzy
 msgid "Croatia"
 msgstr "Chorwacki"
 
-#: ../lcg/util.py:424
+#: ../lcg/util.py:420
 msgid "Haiti"
 msgstr ""
 
-#: ../lcg/util.py:425
+#: ../lcg/util.py:421
 #, fuzzy
 msgid "Hungary"
 msgstr "Węgierski"
 
-#: ../lcg/util.py:426
+#: ../lcg/util.py:422
 msgid "Indonesia"
 msgstr ""
 
-#: ../lcg/util.py:427
+#: ../lcg/util.py:423
 #, fuzzy
 msgid "Ireland"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:428
+#: ../lcg/util.py:424
 msgid "Israel"
 msgstr ""
 
-#: ../lcg/util.py:429
+#: ../lcg/util.py:425
 msgid "Isle of Man"
 msgstr ""
 
-#: ../lcg/util.py:430
+#: ../lcg/util.py:426
 msgid "India"
 msgstr ""
 
-#: ../lcg/util.py:431
+#: ../lcg/util.py:427
 msgid "British Indian Ocean Territory"
 msgstr ""
 
-#: ../lcg/util.py:432
+#: ../lcg/util.py:428
 msgid "Iraq"
 msgstr ""
 
-#: ../lcg/util.py:433
+#: ../lcg/util.py:429
 msgid "Iran"
 msgstr ""
 
-#: ../lcg/util.py:434
+#: ../lcg/util.py:430
 #, fuzzy
 msgid "Iceland"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:435
+#: ../lcg/util.py:431
 #, fuzzy
 msgid "Italy"
 msgstr "Włoski"
 
-#: ../lcg/util.py:436
+#: ../lcg/util.py:432
 msgid "Jersey"
 msgstr ""
 
-#: ../lcg/util.py:437
+#: ../lcg/util.py:433
 msgid "Jamaica"
 msgstr ""
 
-#: ../lcg/util.py:438
+#: ../lcg/util.py:434
 msgid "Jordan"
 msgstr ""
 
-#: ../lcg/util.py:439
+#: ../lcg/util.py:435
 #, fuzzy
 msgid "Japan"
 msgstr "Japoński"
 
-#: ../lcg/util.py:440
+#: ../lcg/util.py:436
 msgid "Kenya"
 msgstr ""
 
-#: ../lcg/util.py:441
+#: ../lcg/util.py:437
 msgid "Kyrgyzstan"
 msgstr ""
 
-#: ../lcg/util.py:442
+#: ../lcg/util.py:438
 msgid "Cambodia"
 msgstr ""
 
-#: ../lcg/util.py:443
+#: ../lcg/util.py:439
 msgid "Kiribati"
 msgstr ""
 
-#: ../lcg/util.py:444
+#: ../lcg/util.py:440
 msgid "Comoros"
 msgstr ""
 
-#: ../lcg/util.py:445
+#: ../lcg/util.py:441
 msgid "Saint Kitts and Nevis"
 msgstr ""
 
-#: ../lcg/util.py:446 ../lcg/util.py:447
+#: ../lcg/util.py:442 ../lcg/util.py:443
 #, fuzzy
 msgid "Korea"
 msgstr "Koreański"
 
-#: ../lcg/util.py:448
+#: ../lcg/util.py:444
 msgid "Kuwait"
 msgstr ""
 
-#: ../lcg/util.py:449
+#: ../lcg/util.py:445
 #, fuzzy
 msgid "Cayman Islands"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:450
+#: ../lcg/util.py:446
 #, fuzzy
 msgid "Kazakhstan "
 msgstr "Turecki"
 
-#: ../lcg/util.py:451
+#: ../lcg/util.py:447
 msgid "Lao People's Democratic Republic"
 msgstr ""
 
-#: ../lcg/util.py:452
+#: ../lcg/util.py:448
 msgid "Lebanon"
 msgstr ""
 
-#: ../lcg/util.py:453
+#: ../lcg/util.py:449
 msgid "Saint Lucia"
 msgstr ""
 
-#: ../lcg/util.py:454
+#: ../lcg/util.py:450
 msgid "Liechtenstein"
 msgstr ""
 
-#: ../lcg/util.py:455
+#: ../lcg/util.py:451
 msgid "Sri Lanka"
 msgstr ""
 
-#: ../lcg/util.py:456
+#: ../lcg/util.py:452
 msgid "Liberia"
 msgstr ""
 
-#: ../lcg/util.py:457
+#: ../lcg/util.py:453
 msgid "Lesotho"
 msgstr ""
 
-#: ../lcg/util.py:458
+#: ../lcg/util.py:454
 msgid "Lithuania"
 msgstr ""
 
-#: ../lcg/util.py:459
+#: ../lcg/util.py:455
 msgid "Luxembourg"
 msgstr ""
 
-#: ../lcg/util.py:460
+#: ../lcg/util.py:456
 msgid "Latvia"
 msgstr ""
 
-#: ../lcg/util.py:461
+#: ../lcg/util.py:457
 msgid "Libyan Arab Jamahiriya"
 msgstr ""
 
-#: ../lcg/util.py:462
+#: ../lcg/util.py:458
 msgid "Morocco"
 msgstr ""
 
-#: ../lcg/util.py:463
+#: ../lcg/util.py:459
 msgid "Monaco"
 msgstr ""
 
-#: ../lcg/util.py:464
+#: ../lcg/util.py:460
 #, fuzzy
 msgid "Moldova"
 msgstr "Mołdawski"
 
-#: ../lcg/util.py:465
+#: ../lcg/util.py:461
 msgid "Montenegro"
 msgstr ""
 
-#: ../lcg/util.py:466
+#: ../lcg/util.py:462
 msgid "Saint Martin (French part)"
 msgstr ""
 
-#: ../lcg/util.py:467
+#: ../lcg/util.py:463
 msgid "Madagascar"
 msgstr ""
 
-#: ../lcg/util.py:468
+#: ../lcg/util.py:464
 #, fuzzy
 msgid "Marshall Islands"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:469
+#: ../lcg/util.py:465
 #, fuzzy
 msgid "Macedonia"
 msgstr "Macedoński"
 
-#: ../lcg/util.py:470
+#: ../lcg/util.py:466
 msgid "Mali"
 msgstr ""
 
-#: ../lcg/util.py:471
+#: ../lcg/util.py:467
 msgid "Myanmar"
 msgstr ""
 
-#: ../lcg/util.py:472
+#: ../lcg/util.py:468
 msgid "Mongolia"
 msgstr ""
 
-#: ../lcg/util.py:473
+#: ../lcg/util.py:469
 msgid "Macao"
 msgstr ""
 
-#: ../lcg/util.py:474
+#: ../lcg/util.py:470
 msgid "Northern Mariana Islands"
 msgstr ""
 
-#: ../lcg/util.py:475
+#: ../lcg/util.py:471
 msgid "Martinique"
 msgstr ""
 
-#: ../lcg/util.py:476
+#: ../lcg/util.py:472
 msgid "Mauritania"
 msgstr ""
 
-#: ../lcg/util.py:477
+#: ../lcg/util.py:473
 msgid "Montserrat"
 msgstr ""
 
-#: ../lcg/util.py:478
+#: ../lcg/util.py:474
 msgid "Malta"
 msgstr ""
 
-#: ../lcg/util.py:479
+#: ../lcg/util.py:475
 msgid "Mauritius"
 msgstr ""
 
-#: ../lcg/util.py:480
+#: ../lcg/util.py:476
 msgid "Maldives"
 msgstr ""
 
-#: ../lcg/util.py:481
+#: ../lcg/util.py:477
 msgid "Malawi"
 msgstr ""
 
-#: ../lcg/util.py:482
+#: ../lcg/util.py:478
 msgid "Mexico"
 msgstr ""
 
-#: ../lcg/util.py:483
+#: ../lcg/util.py:479
 msgid "Malaysia"
 msgstr ""
 
-#: ../lcg/util.py:484
+#: ../lcg/util.py:480
 msgid "Mozambique"
 msgstr ""
 
-#: ../lcg/util.py:485
+#: ../lcg/util.py:481
 msgid "Namibia"
 msgstr ""
 
-#: ../lcg/util.py:486
+#: ../lcg/util.py:482
 #, fuzzy
 msgid "New Caledonia"
 msgstr "Macedoński"
 
-#: ../lcg/util.py:487
+#: ../lcg/util.py:483
 msgid "Niger"
 msgstr ""
 
-#: ../lcg/util.py:488
+#: ../lcg/util.py:484
 #, fuzzy
 msgid "Norfolk Island"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:489
+#: ../lcg/util.py:485
 msgid "Nigeria"
 msgstr ""
 
-#: ../lcg/util.py:490
+#: ../lcg/util.py:486
 msgid "Nicaragua"
 msgstr ""
 
-#: ../lcg/util.py:491
+#: ../lcg/util.py:487
 #, fuzzy
 msgid "Netherlands"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:492
+#: ../lcg/util.py:488
 #, fuzzy
 msgid "Norway"
 msgstr "Norweski"
 
-#: ../lcg/util.py:493
+#: ../lcg/util.py:489
 msgid "Nepal"
 msgstr ""
 
-#: ../lcg/util.py:495
+#: ../lcg/util.py:491
 msgid "Niue"
 msgstr ""
 
-#: ../lcg/util.py:496
+#: ../lcg/util.py:492
 #, fuzzy
 msgid "New Zealand"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:497
+#: ../lcg/util.py:493
 msgid "Oman"
 msgstr ""
 
-#: ../lcg/util.py:498
+#: ../lcg/util.py:494
 msgid "Panama"
 msgstr ""
 
-#: ../lcg/util.py:499
+#: ../lcg/util.py:495
 msgid "Peru"
 msgstr ""
 
-#: ../lcg/util.py:500
+#: ../lcg/util.py:496
 #, fuzzy
 msgid "French Polynesia"
 msgstr "Francuski"
 
-#: ../lcg/util.py:501
+#: ../lcg/util.py:497
 msgid "Papua New Guinea"
 msgstr ""
 
-#: ../lcg/util.py:502
+#: ../lcg/util.py:498
 msgid "Philippines"
 msgstr ""
 
-#: ../lcg/util.py:503
+#: ../lcg/util.py:499
 #, fuzzy
 msgid "Pakistan"
 msgstr "Turecki"
 
-#: ../lcg/util.py:504
+#: ../lcg/util.py:500
 #, fuzzy
 msgid "Poland"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:505
+#: ../lcg/util.py:501
 msgid "Saint Pierre and Miquelon"
 msgstr ""
 
-#: ../lcg/util.py:506
+#: ../lcg/util.py:502
 msgid "Pitcairn"
 msgstr ""
 
-#: ../lcg/util.py:507
+#: ../lcg/util.py:503
 msgid "Puerto Rico"
 msgstr ""
 
-#: ../lcg/util.py:508
+#: ../lcg/util.py:504
 msgid "Palestinian Territory"
 msgstr ""
 
-#: ../lcg/util.py:509
+#: ../lcg/util.py:505
 #, fuzzy
 msgid "Portugal"
 msgstr "Portugalski"
 
-#: ../lcg/util.py:510
+#: ../lcg/util.py:506
 msgid "Palau"
 msgstr ""
 
-#: ../lcg/util.py:511
+#: ../lcg/util.py:507
 msgid "Paraguay"
 msgstr ""
 
-#: ../lcg/util.py:512
+#: ../lcg/util.py:508
 msgid "Qatar"
 msgstr ""
 
-#: ../lcg/util.py:513
+#: ../lcg/util.py:509
 msgid "Réunion"
 msgstr ""
 
-#: ../lcg/util.py:514
+#: ../lcg/util.py:510
 #, fuzzy
 msgid "Romania"
 msgstr "Rumuński"
 
-#: ../lcg/util.py:515
+#: ../lcg/util.py:511
 #, fuzzy
 msgid "Serbia"
 msgstr "Serbski"
 
-#: ../lcg/util.py:516
+#: ../lcg/util.py:512
 msgid "Russian Federation"
 msgstr ""
 
-#: ../lcg/util.py:517
+#: ../lcg/util.py:513
 msgid "Rwanda"
 msgstr ""
 
-#: ../lcg/util.py:518
+#: ../lcg/util.py:514
 msgid "Saudi Arabia"
 msgstr ""
 
-#: ../lcg/util.py:519
+#: ../lcg/util.py:515
 #, fuzzy
 msgid "Solomon Islands"
 msgstr "Islandzki"
 
-#: ../lcg/util.py:520
+#: ../lcg/util.py:516
 msgid "Seychelles"
 msgstr ""
 
-#: ../lcg/util.py:521
+#: ../lcg/util.py:517
 msgid "Sudan"
 msgstr ""
 
-#: ../lcg/util.py:522
+#: ../lcg/util.py:518
 #, fuzzy
 msgid "Sweden"
 msgstr "Szwedzki"
 
-#: ../lcg/util.py:523
+#: ../lcg/util.py:519
 msgid "Singapore"
 msgstr ""
 
-#: ../lcg/util.py:524
+#: ../lcg/util.py:520
 msgid "Saint Helena"
 msgstr ""
 
-#: ../lcg/util.py:525
+#: ../lcg/util.py:521
 #, fuzzy
 msgid "Slovenia"
 msgstr "Słoweński"
 
-#: ../lcg/util.py:526
+#: ../lcg/util.py:522
 msgid "Svalbard and Jan Mayen"
 msgstr ""
 
-#: ../lcg/util.py:527
+#: ../lcg/util.py:523
 #, fuzzy
 msgid "Slovakia"
 msgstr "Słowacki"
 
-#: ../lcg/util.py:528
+#: ../lcg/util.py:524
 msgid "Sierra Leone"
 msgstr ""
 
-#: ../lcg/util.py:529
+#: ../lcg/util.py:525
 msgid "San Marino"
 msgstr ""
 
-#: ../lcg/util.py:530
+#: ../lcg/util.py:526
 msgid "Senegal"
 msgstr ""
 
-#: ../lcg/util.py:531
+#: ../lcg/util.py:527
 msgid "Somalia"
 msgstr ""
 
-#: ../lcg/util.py:532
+#: ../lcg/util.py:528
 msgid "Suriname"
 msgstr ""
 
-#: ../lcg/util.py:533
+#: ../lcg/util.py:529
 msgid "South Sudan"
 msgstr ""
 
-#: ../lcg/util.py:534
+#: ../lcg/util.py:530
 msgid "Sao Tome and Principe"
 msgstr ""
 
-#: ../lcg/util.py:535
+#: ../lcg/util.py:531
 msgid "El Salvador"
 msgstr ""
 
-#: ../lcg/util.py:536
+#: ../lcg/util.py:532
 msgid "Sint Maarten (Dutch part)"
 msgstr ""
 
-#: ../lcg/util.py:537
+#: ../lcg/util.py:533
 msgid "Syrian Arab Republic"
 msgstr ""
 
-#: ../lcg/util.py:538
+#: ../lcg/util.py:534
 #, fuzzy
 msgid "Swaziland"
 msgstr "Tajski"
 
-#: ../lcg/util.py:539
+#: ../lcg/util.py:535
 msgid "Turks and Caicos Islands"
 msgstr ""
 
-#: ../lcg/util.py:540
+#: ../lcg/util.py:536
 msgid "Chad"
 msgstr ""
 
-#: ../lcg/util.py:541
+#: ../lcg/util.py:537
 msgid "French Southern Territories"
 msgstr ""
 
-#: ../lcg/util.py:542
+#: ../lcg/util.py:538
 msgid "Togo"
 msgstr ""
 
-#: ../lcg/util.py:543
+#: ../lcg/util.py:539
 #, fuzzy
 msgid "Thailand"
 msgstr "Tajski"
 
-#: ../lcg/util.py:544
+#: ../lcg/util.py:540
 #, fuzzy
 msgid "Tajikistan"
 msgstr "Turecki"
 
-#: ../lcg/util.py:545
+#: ../lcg/util.py:541
 msgid "Tokelau"
 msgstr ""
 
-#: ../lcg/util.py:546
+#: ../lcg/util.py:542
 msgid "Timor-Leste"
 msgstr ""
 
-#: ../lcg/util.py:547
+#: ../lcg/util.py:543
 #, fuzzy
 msgid "Turkmenistan"
 msgstr "Turecki"
 
-#: ../lcg/util.py:548
+#: ../lcg/util.py:544
 msgid "Tunisia"
 msgstr ""
 
-#: ../lcg/util.py:550
+#: ../lcg/util.py:546
 #, fuzzy
 msgid "Turkey"
 msgstr "Turecki"
 
-#: ../lcg/util.py:551
+#: ../lcg/util.py:547
 msgid "Trinidad and Tobago"
 msgstr ""
 
-#: ../lcg/util.py:552
+#: ../lcg/util.py:548
 msgid "Tuvalu"
 msgstr ""
 
-#: ../lcg/util.py:553
+#: ../lcg/util.py:549
 msgid "Taiwan"
 msgstr ""
 
-#: ../lcg/util.py:554
+#: ../lcg/util.py:550
 msgid "Tanzania"
 msgstr ""
 
-#: ../lcg/util.py:555
+#: ../lcg/util.py:551
 #, fuzzy
 msgid "Ukraine"
 msgstr "Ukraiński"
 
-#: ../lcg/util.py:556
+#: ../lcg/util.py:552
 msgid "Uganda"
 msgstr ""
 
-#: ../lcg/util.py:557
+#: ../lcg/util.py:553
 msgid "United States Minor Outlying Islands"
 msgstr ""
 
-#: ../lcg/util.py:558
+#: ../lcg/util.py:554
 msgid "United States"
 msgstr ""
 
-#: ../lcg/util.py:559
+#: ../lcg/util.py:555
 msgid "Uruguay"
 msgstr ""
 
-#: ../lcg/util.py:560
+#: ../lcg/util.py:556
 #, fuzzy
 msgid "Uzbekistan"
 msgstr "Turecki"
 
-#: ../lcg/util.py:561
+#: ../lcg/util.py:557
 msgid "Holy See (Vatican City State)"
 msgstr ""
 
-#: ../lcg/util.py:562
+#: ../lcg/util.py:558
 msgid "Saint Vincent and the Grenadines"
 msgstr ""
 
-#: ../lcg/util.py:563
+#: ../lcg/util.py:559
 msgid "Venezuela"
 msgstr ""
 
-#: ../lcg/util.py:564
+#: ../lcg/util.py:560
 msgid "Virgin Islands, British"
 msgstr ""
 
-#: ../lcg/util.py:565
+#: ../lcg/util.py:561
 msgid "Virgin Islands, U.S."
 msgstr ""
 
-#: ../lcg/util.py:566
+#: ../lcg/util.py:562
 msgid "Viet Nam"
 msgstr ""
 
-#: ../lcg/util.py:567
+#: ../lcg/util.py:563
 msgid "Vanuatu"
 msgstr ""
 
-#: ../lcg/util.py:568
+#: ../lcg/util.py:564
 msgid "Wallis and Futuna"
 msgstr ""
 
-#: ../lcg/util.py:569
+#: ../lcg/util.py:565
 msgid "Samoa"
 msgstr ""
 
-#: ../lcg/util.py:570
+#: ../lcg/util.py:566
 msgid "Yemen"
 msgstr ""
 
-#: ../lcg/util.py:571
+#: ../lcg/util.py:567
 msgid "Mayotte"
 msgstr ""
 
-#: ../lcg/util.py:572
+#: ../lcg/util.py:568
 msgid "South Africa"
 msgstr ""
 
-#: ../lcg/util.py:573
+#: ../lcg/util.py:569
 msgid "Zambia"
 msgstr ""
 
-#: ../lcg/util.py:574
+#: ../lcg/util.py:570
 msgid "Zimbabwe"
 msgstr ""
 
 #. The following 7 strings represent full week day names.  Please, take care to
 #. use
 #. upper/lower case letters according to the rules of the target language.
-#: ../lcg/util.py:590
+#: ../lcg/util.py:586
 msgid "Monday"
 msgstr "Poniedziałek"
 
-#: ../lcg/util.py:590
+#: ../lcg/util.py:586
 msgid "Tuesday"
 msgstr "Wtorek"
 
-#: ../lcg/util.py:590
+#: ../lcg/util.py:586
 msgid "Wednesday"
 msgstr "Środa"
 
-#: ../lcg/util.py:590
+#: ../lcg/util.py:586
 msgid "Thursday"
 msgstr "Czwartek"
 
-#: ../lcg/util.py:590
+#: ../lcg/util.py:586
 msgid "Friday"
 msgstr "Piątek"
 
-#: ../lcg/util.py:591
+#: ../lcg/util.py:587
 msgid "Saturday"
 msgstr "Sobota"
 
-#: ../lcg/util.py:591
+#: ../lcg/util.py:587
 msgid "Sunday"
 msgstr "Niedziela"
 
@@ -1681,82 +1681,82 @@ msgstr "Niedziela"
 #. abbreviations should normally take up to three characters.  Feel free to use
 #. whatever form
 #. usual in the target language.
-#: ../lcg/util.py:596
+#: ../lcg/util.py:592
 msgid "Mon"
 msgstr "Pon"
 
-#: ../lcg/util.py:596
+#: ../lcg/util.py:592
 msgid "Tue"
 msgstr "Wt"
 
-#: ../lcg/util.py:596
+#: ../lcg/util.py:592
 msgid "Wed"
 msgstr "Śr"
 
-#: ../lcg/util.py:596
+#: ../lcg/util.py:592
 msgid "Thu"
 msgstr "Czw"
 
-#: ../lcg/util.py:596
+#: ../lcg/util.py:592
 msgid "Fri"
 msgstr "Piąt"
 
-#: ../lcg/util.py:596
+#: ../lcg/util.py:592
 msgid "Sat"
 msgstr "Sob"
 
-#: ../lcg/util.py:596
+#: ../lcg/util.py:592
 msgid "Sun"
 msgstr "Niedz"
 
 #. The following 12 strings represent full month names.  Please, take care to
 #. use
 #. upper/lower case letters according to the rules of the target language.
-#: ../lcg/util.py:619
+#: ../lcg/util.py:615
 msgid "January"
 msgstr "Styczeń"
 
-#: ../lcg/util.py:619
+#: ../lcg/util.py:615
 msgid "February"
 msgstr "Luty"
 
-#: ../lcg/util.py:619
+#: ../lcg/util.py:615
 msgid "March"
 msgstr "Marzec"
 
-#: ../lcg/util.py:619
+#: ../lcg/util.py:615
 msgid "April"
 msgstr "Kwiecień"
 
-#: ../lcg/util.py:619 ../lcg/util.py:626
+#: ../lcg/util.py:615 ../lcg/util.py:622
 msgid "May"
 msgstr "Maj"
 
-#: ../lcg/util.py:619
+#: ../lcg/util.py:615
 msgid "June"
 msgstr "Czerwiec"
 
-#: ../lcg/util.py:620
+#: ../lcg/util.py:616
 msgid "July"
 msgstr "Lipiec"
 
-#: ../lcg/util.py:620
+#: ../lcg/util.py:616
 msgid "August"
 msgstr "Sierpień"
 
-#: ../lcg/util.py:620
+#: ../lcg/util.py:616
 msgid "September"
 msgstr "Wrzesień"
 
-#: ../lcg/util.py:620
+#: ../lcg/util.py:616
 msgid "October"
 msgstr "Październik"
 
-#: ../lcg/util.py:620
+#: ../lcg/util.py:616
 msgid "November"
 msgstr "Listopad"
 
-#: ../lcg/util.py:621
+#: ../lcg/util.py:617
 msgid "December"
 msgstr "Grudzień"
 
@@ -1764,159 +1764,180 @@ msgstr "Grudzień"
 #. abbreviations should normally take up to three characters.  Feel free to use
 #. whatever form
 #. usual in the target language.
-#: ../lcg/util.py:626
+#: ../lcg/util.py:622
 msgid "Jan"
 msgstr "Stycz"
 
-#: ../lcg/util.py:626
+#: ../lcg/util.py:622
 msgid "Feb"
 msgstr "Lut"
 
-#: ../lcg/util.py:626
+#: ../lcg/util.py:622
 msgid "Mar"
 msgstr "Marz"
 
-#: ../lcg/util.py:626
+#: ../lcg/util.py:622
 msgid "Apr"
 msgstr "Kw"
 
-#: ../lcg/util.py:626
+#: ../lcg/util.py:622
 msgid "Jun"
 msgstr "Czerw"
 
-#: ../lcg/util.py:626
+#: ../lcg/util.py:622
 msgid "Jul"
 msgstr "Lip"
 
-#: ../lcg/util.py:627
+#: ../lcg/util.py:623
 msgid "Aug"
 msgstr "Sierp"
 
-#: ../lcg/util.py:627
+#: ../lcg/util.py:623
 msgid "Sep"
 msgstr "Wrze"
 
-#: ../lcg/util.py:627
+#: ../lcg/util.py:623
 msgid "Oct"
 msgstr "Paź"
 
-#: ../lcg/util.py:627
+#: ../lcg/util.py:623
 msgid "Nov"
 msgstr "List"
 
-#: ../lcg/util.py:627
+#: ../lcg/util.py:623
 msgid "Dec"
 msgstr "Grudz"
 
-#: ../lcg/widgets.py:247
+#: ../lcg/widgets.py:246
 msgid "Expand"
 msgstr ""
 
-#: ../lcg/widgets.py:247
+#: ../lcg/widgets.py:246
 msgid "Collapse"
 msgstr ""
 
-#: ../lcg/widgets.py:403
+#: ../lcg/widgets.py:402
 #, python-format
 msgid "Close menu %s"
 msgstr ""
 
-#: ../lcg/widgets.py:404
+#: ../lcg/widgets.py:403
 msgid "Close menu"
 msgstr ""
 
-#: ../lcg/export/braille.py:889
+#: ../lcg/export/braille.py:865
 #, python-format
 msgid "Character %r can't be represented on given output device: \"%s\""
 msgstr ""
 
-#: ../lcg/export/braille.py:1283
+#: ../lcg/export/braille.py:1259
 msgid "The table is transposed."
 msgstr ""
 
-#: ../lcg/export/braille.py:1291
+#: ../lcg/export/braille.py:1267
 msgid "The table is expanded by rows."
 msgstr ""
 
-#: ../lcg/export/braille.py:1294
+#: ../lcg/export/braille.py:1270
 msgid "The table is expanded by columns."
 msgstr ""
 
-#: ../lcg/export/braille.py:1301
+#: ../lcg/export/braille.py:1277
 msgid "The table is vertically split."
 msgstr ""
 
-#: ../lcg/export/braille.py:1520
+#: ../lcg/export/braille.py:1496
 msgid "The table is read across facing pages."
 msgstr ""
 
-#: ../lcg/export/export.py:1418
+#: ../lcg/export/export.py:156
+msgid "Note"
+msgstr ""
+
+#: ../lcg/export/export.py:157
+msgid "Tip"
+msgstr ""
+
+#: ../lcg/export/export.py:158
+#, fuzzy
+msgid "Warning"
+msgstr "Ostrzeżenie:"
+
+#: ../lcg/export/export.py:159
+msgid "Caution"
+msgstr ""
+
+#: ../lcg/export/export.py:160
+msgid "Example"
+msgstr ""
+
+#: ../lcg/export/export.py:1444
 #, python-format
 msgid "%s: file created."
 msgstr ""
 
-#: ../lcg/export/export.py:1424
+#: ../lcg/export/export.py:1450
 #, python-format
 msgid "%s: file copied."
 msgstr ""
 
-#: ../lcg/export/html.py:997
+#: ../lcg/export/html.py:994
 msgid "Choose your language:"
 msgstr "Wybierz język:"
 
-#: ../lcg/export/html.py:1466
+#: ../lcg/export/html.py:1477
 msgid "Video"
 msgstr ""
 
-#: ../lcg/export/html.py:1522
+#: ../lcg/export/html.py:1533
 msgid "Play"
 msgstr ""
 
-#: ../lcg/export/html.py:1522
+#: ../lcg/export/html.py:1533
 msgid "Pause"
 msgstr ""
 
-#: ../lcg/export/html.py:1523
+#: ../lcg/export/html.py:1534
 msgid "Rewind"
 msgstr ""
 
-#: ../lcg/export/html.py:1524
+#: ../lcg/export/html.py:1535
 msgid "Fast Forward"
 msgstr ""
 
-#: ../lcg/export/html.py:1531 ../lcg/export/html.py:1532
+#: ../lcg/export/html.py:1542 ../lcg/export/html.py:1543
 msgid "Current position"
 msgstr ""
 
-#: ../lcg/export/html.py:1535 ../lcg/export/html.py:1536
+#: ../lcg/export/html.py:1546 ../lcg/export/html.py:1547
 msgid "Remaining time"
 msgstr ""
 
-#: ../lcg/export/html.py:1537
+#: ../lcg/export/html.py:1548
 msgid "Total time"
 msgstr ""
 
-#: ../lcg/export/html.py:1543
+#: ../lcg/export/html.py:1554
 msgid "Volume"
 msgstr ""
 
-#: ../lcg/export/html.py:1547
+#: ../lcg/export/html.py:1558
 msgid "Volume Down"
 msgstr ""
 
-#: ../lcg/export/html.py:1548
+#: ../lcg/export/html.py:1559
 msgid "Volume Up"
 msgstr ""
 
-#: ../lcg/export/html.py:1555
+#: ../lcg/export/html.py:1566
 msgid "Player"
 msgstr ""
 
-#: ../lcg/export/html.py:1558
+#: ../lcg/export/html.py:1569
 msgid "Update Required:"
 msgstr ""
 
-#: ../lcg/export/html.py:1559
+#: ../lcg/export/html.py:1570
 #, python-format
 msgid ""
 "To play audio you will need to either update your browser to a recent "
@@ -1926,34 +1947,34 @@ msgstr ""
 #. Label used instead of a link when the target does not exist.  For
 #. example sequential navigation may contain: "Previous: Introduction, Next:
 #. None".
-#: ../lcg/export/html.py:1744
+#: ../lcg/export/html.py:1755
 msgid "None"
 msgstr "Żaden"
 
-#: ../lcg/export/html.py:1746
+#: ../lcg/export/html.py:1757
 msgid "You are here:"
 msgstr "Jesteś tutaj:"
 
 #. Label of a link to the next page in sequential navigation.
-#: ../lcg/export/html.py:1750
+#: ../lcg/export/html.py:1761
 msgid "Next"
 msgstr "Następny"
 
 #. Label of a link to the next page in sequential navigation.
-#: ../lcg/export/html.py:1752
+#: ../lcg/export/html.py:1763
 msgid "Previous"
 msgstr "Poprzedni"
 
-#: ../lcg/export/pdf.py:2328 ../lcg/export/pdf.py:2396
+#: ../lcg/export/pdf.py:2324 ../lcg/export/pdf.py:2392
 #, python-format
 msgid "Missing image: %s"
 msgstr ""
 
-#: ../lcg/export/pdf.py:2971
+#: ../lcg/export/pdf.py:2967
 msgid "Page content extremely large, giving up"
 msgstr ""
 
-#: ../lcg/export/pdf.py:2972
+#: ../lcg/export/pdf.py:2968
 #, python-format
 msgid "Page content too large, reducing it by %s"
 msgstr ""
@@ -1963,9 +1984,6 @@ msgstr ""
 
 #~ msgid "Use a JavaScript enabled browser."
 #~ msgstr "Użyj przeglądarki obsługującej JavaScript."
-
-#~ msgid "Warning:"
-#~ msgstr "Ostrzeżenie:"
 
 #~ msgid "Media Player unavailable."
 #~ msgstr "Media Player jest nie dostępny."

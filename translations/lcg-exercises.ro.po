@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-19 23:56+0200\n"
+"POT-Creation-Date: 2026-12-16 12:18+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Petr Topiarz <topiarz@post.cz>\n"
 "Language-Team: \n"
@@ -12,79 +12,79 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. Labels for exercise buttons. Keep in capitals.
-#: ../lcg/exercises.py:258
+#: ../lcg/exercises.py:249
 msgid "TRUE"
 msgstr "ADEVĂRAT"
 
-#: ../lcg/exercises.py:258
+#: ../lcg/exercises.py:249
 msgid "FALSE"
 msgstr "FALS"
 
-#: ../lcg/exercises.py:298
+#: ../lcg/exercises.py:289
 #, python-format
 msgid "Just one text box per task allowed, but %d found."
 msgstr ""
 
-#: ../lcg/exercises.py:313
+#: ../lcg/exercises.py:304
 msgid "All choices must start with +/-/? sign and a space."
 msgstr ""
 
-#: ../lcg/exercises.py:316
+#: ../lcg/exercises.py:307
 msgid "No choices defined."
 msgstr ""
 
-#: ../lcg/exercises.py:323
+#: ../lcg/exercises.py:314
 msgid "More than one choice is marked as correct."
 msgstr ""
 
-#: ../lcg/exercises.py:325
+#: ../lcg/exercises.py:316
 msgid "All or none choices must be marked as unknown."
 msgstr ""
 
-#: ../lcg/exercises.py:327
+#: ../lcg/exercises.py:318
 msgid "None of the choices is marked as correct."
 msgstr ""
 
-#: ../lcg/exercises.py:368
+#: ../lcg/exercises.py:359
 msgid "Gap mark (three or more underscores) not found statement."
 msgstr ""
 
-#: ../lcg/exercises.py:379
+#: ../lcg/exercises.py:370
 #, python-format
 msgid "Task specification must consist of 2 lines (%d given)."
 msgstr ""
 
 #. Error message. Don't translate [T] and [F].
 #. They mean True and False but don't change with localization.
-#: ../lcg/exercises.py:400
+#: ../lcg/exercises.py:391
 msgid "A true/false statement must end with '[T]' or '[F]'."
 msgstr ""
 
-#: ../lcg/exercises.py:426
+#: ../lcg/exercises.py:417
 #, python-format
 msgid "Unknown exercise type: %s"
 msgstr ""
 
-#: ../lcg/exercises.py:455
+#: ../lcg/exercises.py:446
 #, python-format
 msgid "Error in task %d: %s"
 msgstr ""
 
-#: ../lcg/exercises.py:457
+#: ../lcg/exercises.py:448
 #, python-format
 msgid "Error: %s"
 msgstr ""
 
-#: ../lcg/exercises.py:525
+#: ../lcg/exercises.py:516
 #, fuzzy
 msgid "Exercise Definition"
 msgstr "Ajutor la exerciţii"
 
-#: ../lcg/exercises.py:528
+#: ../lcg/exercises.py:519
 msgid "Definition Example"
 msgstr ""
 
-#: ../lcg/exercises.py:568
+#: ../lcg/exercises.py:559
 #, fuzzy
 msgid ""
 "You will hear a response immediately after choosing the answer.  When you "
@@ -99,11 +99,11 @@ msgstr ""
 "[# indicatorii])."
 
 #. Type of exercise (use language terminology)
-#: ../lcg/exercises.py:583
+#: ../lcg/exercises.py:574
 msgid "Multiple Choice Questions"
 msgstr "Întrebări cu variante multiple de răspunsuri"
 
-#: ../lcg/exercises.py:585
+#: ../lcg/exercises.py:576
 msgid ""
 "Each question in this exercise is followed by two or more possible answers. "
 "Only one answer is correct."
@@ -111,24 +111,24 @@ msgstr ""
 "După fiecare întrebare din acest exerciţiu urmează două sau mai multe "
 "răspunsuri posibile. Numai unul dintre ele este corect."
 
-#: ../lcg/exercises.py:589
+#: ../lcg/exercises.py:580
 msgid ""
 "One exercise typically consists of a definition of several questions, where "
 "each question has two or more possible answers."
 msgstr ""
 
-#: ../lcg/exercises.py:591
+#: ../lcg/exercises.py:582
 msgid ""
 "The question and its possible answers (choices) are written each at a "
 "separate line. The correct answer begins with a plus sign followed by a "
 "space. Incorrect answers begin with a minus sign and a space."
 msgstr ""
 
-#: ../lcg/exercises.py:595
+#: ../lcg/exercises.py:586
 msgid "Another question and its answers may follow after a blank line."
 msgstr ""
 
-#: ../lcg/exercises.py:597
+#: ../lcg/exercises.py:588
 msgid ""
 "\n"
 "Screen reader is:\n"
@@ -143,11 +143,11 @@ msgid ""
 msgstr ""
 
 #. Type of exercise (use language terminology)
-#: ../lcg/exercises.py:614
+#: ../lcg/exercises.py:605
 msgid "Selections"
 msgstr "Ce este corect"
 
-#: ../lcg/exercises.py:616
+#: ../lcg/exercises.py:607
 #, fuzzy
 msgid ""
 "There are several groups of two or three statements. Only one statement in "
@@ -157,26 +157,26 @@ msgstr ""
 "asemănătoare. Însă numai o singură posibilitate din grup este întotdeauna "
 "corectă. Sarcina dumneavoastră este de a decide care."
 
-#: ../lcg/exercises.py:621
+#: ../lcg/exercises.py:612
 msgid ""
 "The exercise definition consists of several groups of statements, typically "
 "two or three statements in a group."
 msgstr ""
 
-#: ../lcg/exercises.py:623
+#: ../lcg/exercises.py:614
 msgid ""
 "Each statement in a group is written at a separate line and begins by a plus "
 "sign to mark a correct statement or a minus sign to mark an incorrect "
 "statement.  Just one statement in each group is correct."
 msgstr ""
 
-#: ../lcg/exercises.py:627
+#: ../lcg/exercises.py:618
 msgid ""
 "Another group of statements may follow after a blank line. There are no "
 "blank lines between statements which belong to the same group."
 msgstr ""
 
-#: ../lcg/exercises.py:630
+#: ../lcg/exercises.py:621
 msgid ""
 "\n"
 "+ India is located in Asia.\n"
@@ -187,11 +187,11 @@ msgid ""
 msgstr ""
 
 #. Type of exercise (use language terminology)
-#: ../lcg/exercises.py:644
+#: ../lcg/exercises.py:635
 msgid "True/False Statements"
 msgstr "Adevărat/Fals"
 
-#: ../lcg/exercises.py:646
+#: ../lcg/exercises.py:637
 #, fuzzy
 msgid ""
 "Each sentence in this exercise is followed by two controls labeled ‘TRUE’ "
@@ -202,19 +202,19 @@ msgstr ""
 "control marcate ADEVĂRAT şi FALS. Decideţi dacă propoziţia este adevărată "
 "sau nu şi apăsaţi butonul corespunzător."
 
-#: ../lcg/exercises.py:651
+#: ../lcg/exercises.py:642
 msgid ""
 "The exercise definition consists of several statements separated by blank "
 "lines."
 msgstr ""
 
-#: ../lcg/exercises.py:653
+#: ../lcg/exercises.py:644
 msgid ""
 "Each statement is marked as either true using [T] or false using [F] at the "
 "end of the line."
 msgstr ""
 
-#: ../lcg/exercises.py:656
+#: ../lcg/exercises.py:647
 msgid ""
 "\n"
 "The Microsoft Windows operating system never crashes. [F]\n"
@@ -223,11 +223,11 @@ msgid ""
 msgstr ""
 
 #. Type of exercise (use language terminology)
-#: ../lcg/exercises.py:667
+#: ../lcg/exercises.py:658
 msgid "Gap Filling"
 msgstr "Completare prin selectare"
 
-#: ../lcg/exercises.py:669
+#: ../lcg/exercises.py:660
 msgid ""
 "Choose the correct word to fill in a gap in a sentence.  For each gap you "
 "have several choices.  Only one of them is correct."
@@ -236,13 +236,13 @@ msgstr ""
 "Pentru fiecare spaţiu liber aveţi mai multe opţiuni. Doar una dintre ele "
 "este corectă."
 
-#: ../lcg/exercises.py:674
+#: ../lcg/exercises.py:665
 msgid ""
 "One exercise typically consists of a definition of several statements, where "
 "there is one missing word in each statement."
 msgstr ""
 
-#: ../lcg/exercises.py:676
+#: ../lcg/exercises.py:667
 msgid ""
 "The missing word is replaced by a series of underscores (at least three) and "
 "possible completions of the gap follow at separate lines. The correct "
@@ -250,11 +250,11 @@ msgid ""
 "completions begin with a minus sign and a space."
 msgstr ""
 
-#: ../lcg/exercises.py:681
+#: ../lcg/exercises.py:672
 msgid "Another statement and its completions may follow after a blank line."
 msgstr ""
 
-#: ../lcg/exercises.py:683
+#: ../lcg/exercises.py:674
 msgid ""
 "\n"
 "If you want to send money to somebody, you can ____ a transfer.\n"
@@ -268,33 +268,33 @@ msgid ""
 "+ exchange\n"
 msgstr ""
 
-#: ../lcg/exercises.py:699
+#: ../lcg/exercises.py:690
 #, fuzzy
 msgid "Hidden Answers"
 msgstr "Ascunde transcrierea"
 
-#: ../lcg/exercises.py:703
+#: ../lcg/exercises.py:694
 msgid ""
 "You should simply think of the correct answer and when you believe you know "
 "it, you can unhide the correct answer below each question and check whether "
 "you were right or not."
 msgstr ""
 
-#: ../lcg/exercises.py:708 ../lcg/exercises.py:794
+#: ../lcg/exercises.py:699 ../lcg/exercises.py:785
 msgid ""
 "One exercise typically consists of a definition of several questions and "
 "answers."
 msgstr ""
 
-#: ../lcg/exercises.py:710
+#: ../lcg/exercises.py:701
 msgid "The question and the answer are written each at a separate line."
 msgstr ""
 
-#: ../lcg/exercises.py:711 ../lcg/exercises.py:802
+#: ../lcg/exercises.py:702 ../lcg/exercises.py:793
 msgid "Another pair or question and answer may follow after a blank line."
 msgstr ""
 
-#: ../lcg/exercises.py:713
+#: ../lcg/exercises.py:704
 msgid ""
 "\n"
 "What is the name of the highest mountain in the world?\n"
@@ -304,7 +304,7 @@ msgid ""
 "8,848m\n"
 msgstr ""
 
-#: ../lcg/exercises.py:727
+#: ../lcg/exercises.py:718
 #, fuzzy
 msgid ""
 "You can check each answer individually using the shortcut keys. When your "
@@ -319,7 +319,7 @@ msgstr ""
 "corectă şi litere majuscule sau minuscule, după caz. Aceste două lucruri "
 "sunt cauza celor mai adese nelămuriri."
 
-#: ../lcg/exercises.py:732
+#: ../lcg/exercises.py:723
 #, fuzzy
 msgid ""
 "Use the control panel at the bottom of the exercise to evaluate all the "
@@ -328,7 +328,7 @@ msgstr ""
 "Folosiţi [#panel] de la sfârşitul exerciţiului pentru evaluarea tuturor "
 "răspunsurilor dintr-odată."
 
-#: ../lcg/exercises.py:739
+#: ../lcg/exercises.py:730
 msgid ""
 "The brackets may also contain a series of underscores instead of the real "
 "answer. This means that the real answer is either not known or not needed. "
@@ -337,12 +337,12 @@ msgid ""
 "the size of the box."
 msgstr ""
 
-#: ../lcg/exercises.py:764
+#: ../lcg/exercises.py:755
 #, fuzzy
 msgid "Vocabulary Exercise"
 msgstr "Exersarea lexicului"
 
-#: ../lcg/exercises.py:766
+#: ../lcg/exercises.py:757
 msgid ""
 "There are two ways to do the exercise: orally and written.  Do the exercise "
 "both ways to get the best results."
@@ -351,7 +351,7 @@ msgstr ""
 "scris. Faceţi exerciţiile în ambele moduri pentru a obţine cele mai bune "
 "rezultate."
 
-#: ../lcg/exercises.py:768
+#: ../lcg/exercises.py:759
 #, fuzzy
 msgid ""
 "To do the exercise orally is simple.  Go through the vocabulary list and "
@@ -373,7 +373,7 @@ msgstr ""
 "sunt disponibile. Dacă doriţi să vă vedeţi punctajul, trebuie să faceţi "
 "exerciţiile în formă scrisă."
 
-#: ../lcg/exercises.py:777
+#: ../lcg/exercises.py:768
 msgid ""
 "To do the exercise in written form, simply type the translation of each item "
 "into the text box.  Be careful to use capital letters where this is "
@@ -389,21 +389,21 @@ msgstr ""
 "de asemenea, semnele de punctuaţie corecte."
 
 #. Type of exercise (use language terminology)
-#: ../lcg/exercises.py:789
+#: ../lcg/exercises.py:780
 #, fuzzy
 msgid "Written Answers"
 msgstr "Ascunde transcrierea"
 
-#: ../lcg/exercises.py:791
+#: ../lcg/exercises.py:782
 msgid "Fill in the answer to the box below each question."
 msgstr ""
 
-#: ../lcg/exercises.py:796
+#: ../lcg/exercises.py:787
 msgid ""
 "The question and the correct answer are written each at a separate line."
 msgstr ""
 
-#: ../lcg/exercises.py:797
+#: ../lcg/exercises.py:788
 msgid ""
 "Either whole or a part of the answer is written inside square brackets.  The "
 "text inside the brackets is supposed to be filled into the text box by the "
@@ -411,7 +411,7 @@ msgid ""
 "or a template of the expected answer for the user."
 msgstr ""
 
-#: ../lcg/exercises.py:804
+#: ../lcg/exercises.py:795
 msgid ""
 "\n"
 "What is the name of the largest continent?\n"
@@ -421,11 +421,11 @@ msgid ""
 "Children [are] our future.\n"
 msgstr ""
 
-#: ../lcg/exercises.py:814
+#: ../lcg/exercises.py:805
 msgid "Complete the Statements"
 msgstr ""
 
-#: ../lcg/exercises.py:816
+#: ../lcg/exercises.py:807
 #, fuzzy
 msgid ""
 "The goal is to fill in the gaps in given statements.  The answers are "
@@ -435,7 +435,7 @@ msgstr ""
 "din textul mai lung. Pentru fiecare spaţiu gol există numai un singur "
 "răspuns corect."
 
-#: ../lcg/exercises.py:821
+#: ../lcg/exercises.py:812
 msgid ""
 "One exercise typically consists of several statements separated by blank "
 "lines from each other. Certain part of each statement is written in square "
@@ -444,7 +444,7 @@ msgid ""
 "statement."
 msgstr ""
 
-#: ../lcg/exercises.py:827
+#: ../lcg/exercises.py:818
 msgid ""
 "\n"
 "[London] is the capital of the United Kingdom.\n"
@@ -453,11 +453,11 @@ msgid ""
 msgstr ""
 
 #. Type of exercise (use language terminology)
-#: ../lcg/exercises.py:837
+#: ../lcg/exercises.py:828
 msgid "Cloze"
 msgstr "Completarea"
 
-#: ../lcg/exercises.py:839
+#: ../lcg/exercises.py:830
 #, fuzzy
 msgid ""
 "The goal is to fill in the gaps in given piece of text.  The answers are "
@@ -467,7 +467,7 @@ msgstr ""
 "din textul mai lung. Pentru fiecare spaţiu gol există numai un singur "
 "răspuns corect."
 
-#: ../lcg/exercises.py:844
+#: ../lcg/exercises.py:835
 msgid ""
 "One exercise typically consists of one or more paragraphs of text. Selected "
 "parts of the text (typically words), which are to be replaced by text entry "
@@ -475,7 +475,7 @@ msgid ""
 "correct answer."
 msgstr ""
 
-#: ../lcg/exercises.py:849
+#: ../lcg/exercises.py:840
 msgid ""
 "\n"
 "Commercial banks and savings banks receive and hold deposits\n"
@@ -485,12 +485,12 @@ msgid ""
 msgstr ""
 
 #. Type of exercise (use language terminology)
-#: ../lcg/exercises.py:860
+#: ../lcg/exercises.py:851
 #, fuzzy
 msgid "Cloze with Model Answers"
 msgstr "Ce este corect"
 
-#: ../lcg/exercises.py:862
+#: ../lcg/exercises.py:853
 #, fuzzy
 msgid ""
 "The goal is to fill in the gaps in given piece of text.  The answers are "
@@ -502,7 +502,7 @@ msgstr ""
 "din textul mai lung. Pentru fiecare spaţiu gol există numai un singur "
 "răspuns corect."
 
-#: ../lcg/exercises.py:868
+#: ../lcg/exercises.py:859
 msgid ""
 "One exercise typically consists of one or more paragraphs of text. Selected "
 "parts of the text (typically words), which are to be replaced by text entry "
@@ -510,31 +510,31 @@ msgid ""
 "answer."
 msgstr ""
 
-#: ../lcg/exercises.py:873
+#: ../lcg/exercises.py:864
 msgid ""
 "The [sun] is shining. Mom has bought a [yogurt]. The sailor holds a "
 "[telescope]."
 msgstr ""
 
-#: ../lcg/exercises.py:909 ../lcg/export/exercises_html.py:550
-#: ../lcg/export/exercises_html.py:586 ../lcg/export/exercises_html.py:589
+#: ../lcg/exercises.py:900 ../lcg/export/exercises_html.py:545
+#: ../lcg/export/exercises_html.py:581 ../lcg/export/exercises_html.py:584
 msgid "Total points:"
 msgstr "Total de puncte:"
 
 #. Type of exercise
-#: ../lcg/exercises.py:972
+#: ../lcg/exercises.py:963
 msgid "Writing"
 msgstr "Scriere"
 
-#: ../lcg/export/exercises_html.py:33
+#: ../lcg/export/exercises_html.py:28
 msgid "on first attempt"
 msgstr "la prima încercare"
 
-#: ../lcg/export/exercises_html.py:34
+#: ../lcg/export/exercises_html.py:29
 msgid "Answered:"
 msgstr "Răspunse:"
 
-#: ../lcg/export/exercises_html.py:35
+#: ../lcg/export/exercises_html.py:30
 msgid ""
 "Displays the number of the tasks you have already answered.  For example "
 "4/10 means, that you have answered four out of ten questions so you should "
@@ -544,11 +544,11 @@ msgstr ""
 "dat. De exemplu, 4/10 înseamnă că aţi răspuns patru din zece întrebări, "
 "indiferent dacă bine sau rău. Deci rămân de terminat încă şase sarcini."
 
-#: ../lcg/export/exercises_html.py:38
+#: ../lcg/export/exercises_html.py:33
 msgid "Correct:"
 msgstr "Corect:"
 
-#: ../lcg/export/exercises_html.py:39
+#: ../lcg/export/exercises_html.py:34
 #, fuzzy
 msgid ""
 "Displays the number and percentage of successful answers.  The first pair of "
@@ -563,11 +563,11 @@ msgstr ""
 "pereche de numere care arată cât de multe răspunsuri corecte aţi dat cu "
 "succes de prima dată. Folosiţi butonul Şterge pentru a începe din nou."
 
-#: ../lcg/export/exercises_html.py:45
+#: ../lcg/export/exercises_html.py:40
 msgid "Evaluate"
 msgstr "Evaluează"
 
-#: ../lcg/export/exercises_html.py:46
+#: ../lcg/export/exercises_html.py:41
 msgid ""
 "Evaluate the entire exercise.  If an error is found, the cursor is moved to "
 "the first incorrect answer.  Within a text box, the cursor is also moved to "
@@ -578,98 +578,98 @@ msgstr ""
 "în plus, se mută la primul caracter incorect al răspunsului dumneavoastră."
 
 #. Fill (a form with correct answers).
-#: ../lcg/export/exercises_html.py:50
+#: ../lcg/export/exercises_html.py:45
 msgid "Fill"
 msgstr "Completează"
 
-#: ../lcg/export/exercises_html.py:51
+#: ../lcg/export/exercises_html.py:46
 msgid "Fill in the whole exercise with the correct answers."
 msgstr "Completează tot exerciţiul cu răspunsuri corecte."
 
-#: ../lcg/export/exercises_html.py:52 ../lcg/export/exercises_html.py:489
+#: ../lcg/export/exercises_html.py:47 ../lcg/export/exercises_html.py:484
 msgid "Reset"
 msgstr "Şterge"
 
-#: ../lcg/export/exercises_html.py:53 ../lcg/export/exercises_html.py:326
-#: ../lcg/export/exercises_html.py:490
+#: ../lcg/export/exercises_html.py:48 ../lcg/export/exercises_html.py:321
+#: ../lcg/export/exercises_html.py:485
 msgid "Reset all your answers and start again."
 msgstr ""
 "Şterge toate răspunsurile şi rezultatele şi permite repetarea întregului "
 "exerciţiu."
 
-#: ../lcg/export/exercises_html.py:61
+#: ../lcg/export/exercises_html.py:56
 msgid "Instructions"
 msgstr "Instrucţiuni"
 
-#: ../lcg/export/exercises_html.py:62
+#: ../lcg/export/exercises_html.py:57
 msgid "Shortcut Keys"
 msgstr "Taste pentru comenzi rapide"
 
-#: ../lcg/export/exercises_html.py:63
+#: ../lcg/export/exercises_html.py:58
 msgid "Indicators"
 msgstr "Indicatori"
 
-#: ../lcg/export/exercises_html.py:64
+#: ../lcg/export/exercises_html.py:59
 msgid "Control Panel"
 msgstr "Panou de control"
 
-#: ../lcg/export/exercises_html.py:75
+#: ../lcg/export/exercises_html.py:70
 msgid "The indicator panel below the exercise shows the following values:"
 msgstr ""
 "Indicatorul panoului afişează la sfârşitul exerciţiului următoarele valori:"
 
-#: ../lcg/export/exercises_html.py:83
+#: ../lcg/export/exercises_html.py:78
 msgid "The control panel below the exercise contains the following buttons:"
 msgstr ""
 "Panoul de control se află sub fiecare exerciţiu interactiv. Conţine "
 "următoarele butoane:"
 
-#: ../lcg/export/exercises_html.py:107
+#: ../lcg/export/exercises_html.py:102
 msgid "Play"
 msgstr "Play"
 
-#: ../lcg/export/exercises_html.py:180
+#: ../lcg/export/exercises_html.py:175
 #, fuzzy, python-format
 msgid "Answers: %s"
 msgstr "Răspunse:"
 
-#: ../lcg/export/exercises_html.py:323
+#: ../lcg/export/exercises_html.py:318
 #, fuzzy
 msgid "Show All"
 msgstr "Afişează transcrierea"
 
-#: ../lcg/export/exercises_html.py:324
+#: ../lcg/export/exercises_html.py:319
 #, fuzzy
 msgid "Show all answers."
 msgstr "Afişează răspunsurile corecte."
 
-#: ../lcg/export/exercises_html.py:325
+#: ../lcg/export/exercises_html.py:320
 #, fuzzy
 msgid "Hide All"
 msgstr "Ascunde transcrierea"
 
-#: ../lcg/export/exercises_html.py:328 ../lcg/export/exercises_html.py:335
-#: ../lcg/export/exercises_html.py:492
+#: ../lcg/export/exercises_html.py:323 ../lcg/export/exercises_html.py:330
+#: ../lcg/export/exercises_html.py:487
 #, fuzzy
 msgid "Show Answer"
 msgstr "Afişează transcrierea"
 
-#: ../lcg/export/exercises_html.py:329 ../lcg/export/exercises_html.py:493
+#: ../lcg/export/exercises_html.py:324 ../lcg/export/exercises_html.py:488
 #, fuzzy
 msgid "Hide Answer"
 msgstr "Ascunde transcrierea"
 
-#: ../lcg/export/exercises_html.py:336
+#: ../lcg/export/exercises_html.py:331
 #, fuzzy
 msgid "Show/Hide the correct answer."
 msgstr "Selectaţi răspunsul corect."
 
-#: ../lcg/export/exercises_html.py:339
+#: ../lcg/export/exercises_html.py:334
 #, fuzzy
 msgid "Correct answer:"
 msgstr "răspuns corect"
 
-#: ../lcg/export/exercises_html.py:357
+#: ../lcg/export/exercises_html.py:352
 msgid ""
 "In all the exercises where you fill in the text into a text box you can use "
 "the two shortcut keys described below."
@@ -677,11 +677,11 @@ msgstr ""
 "La toate exerciţiile, acolo unde completaţi textul în câmpul introductiv de "
 "text, puteţi folosi următoarele taste de comenzi rapide."
 
-#: ../lcg/export/exercises_html.py:359
+#: ../lcg/export/exercises_html.py:354
 msgid "Enter"
 msgstr "Enter"
 
-#: ../lcg/export/exercises_html.py:360
+#: ../lcg/export/exercises_html.py:355
 #, fuzzy
 msgid ""
 "Use this key within the text field to evaluate the current answer. You hear "
@@ -697,11 +697,11 @@ msgstr ""
 "corectaţi şi să evaluaţi din nou răspunsul. Atunci când nu ştiţi cum să "
 "procedaţi cu greşeala, puteţi utiliza tasta de sugestii descrisă mai jos."
 
-#: ../lcg/export/exercises_html.py:366
+#: ../lcg/export/exercises_html.py:361
 msgid "Ctrl-Space"
 msgstr "Ctrl-Space"
 
-#: ../lcg/export/exercises_html.py:367
+#: ../lcg/export/exercises_html.py:362
 #, fuzzy
 msgid ""
 "This function is called a ‘hint’.  It helps you in case you don't know the "
@@ -728,38 +728,38 @@ msgstr ""
 "folosind din nou tasta de sugestii, până când găsiţi răspunsul corect "
 "complet."
 
-#: ../lcg/export/exercises_html.py:487
+#: ../lcg/export/exercises_html.py:482
 #, fuzzy
 msgid "Show Answers"
 msgstr "Afişează transcrierea"
 
-#: ../lcg/export/exercises_html.py:488
+#: ../lcg/export/exercises_html.py:483
 #, fuzzy
 msgid "Show model answers."
 msgstr "Afişează răspunsurile corecte."
 
-#: ../lcg/export/exercises_html.py:580
+#: ../lcg/export/exercises_html.py:575
 msgid "Invalid value in added points!"
 msgstr "Valoare invalidă a punctelor adăugate!"
 
-#: ../lcg/export/exercises_html.py:581
+#: ../lcg/export/exercises_html.py:576
 msgid "Max. points exceeded!"
 msgstr "Numărul maxim de puncte depăşit!"
 
-#: ../lcg/export/exercises_html.py:583
+#: ../lcg/export/exercises_html.py:578
 msgid "Automatic evaluation:"
 msgstr "Evaluare automată:"
 
-#: ../lcg/export/exercises_html.py:584
+#: ../lcg/export/exercises_html.py:579
 msgid "Additional points by tutor:"
 msgstr "Puncte adăugate de meditator:"
 
-#: ../lcg/export/exercises_html.py:608
+#: ../lcg/export/exercises_html.py:603
 msgid "correct answer"
 msgstr "răspuns corect"
 
 #. Incorrect (answer)
-#: ../lcg/export/exercises_html.py:613
+#: ../lcg/export/exercises_html.py:608
 msgid "incorrect"
 msgstr "incorect"
 
