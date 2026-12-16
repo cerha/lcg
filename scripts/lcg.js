@@ -322,9 +322,9 @@ let uri=item[0]._lcg_popup_menu_item_spec.uri
 if(uri&&result!==false){self.location=uri;}}
 return false}
 _cmd_activate(event,item){if(item.closest('li').hasClass('active')){this.dismiss()
-this._run_callback(event,item)
-if(!event.isPropagationStopped()){let uri=item[0]._lcg_popup_menu_item_spec.uri
-if(uri){self.location=uri}}}}
+let result=this._run_callback(event,item)
+let uri=item[0]._lcg_popup_menu_item_spec.uri
+if(uri&&result!==false){self.location=uri}}}
 _run_callback(event,item){let spec=item[0]._lcg_popup_menu_item_spec
 let callback=spec.callback
 if(callback){if(typeof callback==='string'){callback=this._get_object_by_name(callback)}
@@ -643,13 +643,20 @@ this._landed=false
 this._regions=null
 this._queue={status:[],alert:[]}
 this._counter=0
+this._early_tab=event=>{if(event.key==='Tab'&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!this._landed&&this._candidates.length){this._init_regions()
+this._land(true)}}
+document.addEventListener('keydown',this._early_tab,true)
+this._user_input=false
+for(let type of['keydown','mousedown','pointerdown','touchstart']){document.addEventListener(type,()=>{this._user_input=true},{capture:true,once:true})}
 $(()=>this._init())}
-async _init(){this._regions={status:this._hidden_element('role','status'),alert:this._hidden_element('role','alert'),}
+_init_regions(){if(!this._regions){this._regions={status:this._hidden_element('role','status'),alert:this._hidden_element('role','alert'),}}}
+async _init(){this._init_regions()
 await new Promise(resolve=>setTimeout(resolve,this._DELAY))
 await Promise.race([Promise.allSettled(this._deferred),new Promise(resolve=>setTimeout(resolve,this._MAX_DEFER-this._DELAY)),])
-this._land()}
+document.removeEventListener('keydown',this._early_tab,true)
+if(!this._landed){this._land()}}
 _hidden_element(...attr){return $('<div class="lcg-assistive">').attr(...attr).css({position:'absolute',width:'1px',height:'1px',overflow:'hidden',clip:'rect(0 0 0 0)','white-space':'nowrap',}).appendTo(document.body)}
-_land(){this._landed=true
+_land(early=false){this._landed=true
 let autofocus=document.querySelector('[autofocus]')
 if(autofocus){this._candidates.push({element:autofocus,priority:lcg.Landing.AUTOFOCUS})}
 let target=null
@@ -660,9 +667,10 @@ priority=candidate.priority}}
 let messages=[...[...document.querySelectorAll('[data-lcg-announce]')].map(element=>({message:element,alert:element.dataset.lcgAnnounce==='alert',})),...this._messages,]
 messages.sort((a,b)=>b.alert-a.alert)
 let active=document.activeElement
-if(target&&(!active||active===document.body||active===autofocus||active===target)){if(active){active.blur()}
-if(messages.length){this._describe(target,messages.map(m=>m.message))}
-this._focus(target)}else{for(let m of messages){this._announce(m.message,m.alert)}}}
+if(target&&(!active||active===document.body||active===autofocus||active===target||!this._user_input)){if(active){active.blur()}
+if(messages.length&&!early){this._describe(target,messages.map(m=>m.message))}
+this._focus(target)
+if(early){for(let m of messages){this._announce(m.message,m.alert)}}}else{for(let m of messages){this._announce(m.message,m.alert)}}}
 _resolve(element){if(typeof element==='function'){element=element()}
 if(element instanceof jQuery){element=element[0]}else if(typeof element==='string'){element=document.getElementById(element)}
 return element||null}

@@ -228,3 +228,42 @@ figcaption{
     width: 100%;
     height: 100%;
 }
+
+/* Admonitions (LCG structured text '>> .tip' etc.) with an icon on the left.
+ * The icon is announced to screen readers by the name of the kind. */
+.admonition {
+    position: relative;
+    margin: 1em 0;
+    padding: 0.5em 0.8em 0.5em 60px;
+    /* Space for the icon (aligned with the first line, see below). */
+    min-height: 40px;
+    border-left: 4px solid;
+    border-radius: 3px;
+}
+.admonition > .admonition-icon + * {
+    margin-top: 0.3em;
+}
+.admonition > :last-child {
+    margin-bottom: 0.3em;
+}
+.admonition > .admonition-icon {
+    position: absolute;
+    left: 14px;
+    /* Align the top of the icon with the top of the first line of text
+       (block padding + paragraph margin + the space above capitals). */
+    top: calc(0.8em + 3px);
+    width: 32px;
+    height: 32px;
+    /* Top aligned (the hand of the tip is wider than high). */
+    background: no-repeat center top / contain;
+}
+.admonition.note { border-color: #3b7ddd; background-color: #eef4fc; }
+.admonition.note > .admonition-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%233b7ddd'/%3E%3Ccircle cx='24' cy='13' r='3.4' fill='%23fff'/%3E%3Crect x='20.8' y='19.5' width='6.4' height='18' rx='2.5' fill='%23fff'/%3E%3C/svg%3E"); }
+.admonition.tip { border-color: #2f9e44; background-color: #ecf8ef; }
+.admonition.tip > .admonition-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='7 27 135 93'%3E%3Cg transform='rotate(90 74.5 73.5)' fill='%23fff' stroke='%23222' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M44.5 90 V19.7 A9.25 9.25 0 0 1 63 19.7 V57 A8.8 8.8 0 0 1 80.6 57 V66 A9 9 0 0 1 98.6 66 V75 A8.9 8.9 0 0 1 116.4 75 V100 C116.4 108 110 115 106 120.5 V136.8 H55.4 V127.5 L43.4 115 C37 107 32.5 100 32.5 93.5 V78 C32.5 72 38 68.5 44.5 71'/%3E%3C/g%3E%3C/svg%3E"); }
+.admonition.warning { border-color: #d4a106; background-color: #fdf7e3; }
+.admonition.warning > .admonition-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 5 L45 41 H3 Z' fill='%23d4a106' stroke='%23d4a106' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='21.2' y='16' width='5.6' height='14.5' rx='2.2' fill='%23fff'/%3E%3Ccircle cx='24' cy='36' r='3.1' fill='%23fff'/%3E%3C/svg%3E"); }
+.admonition.caution { border-color: #cf222e; background-color: #fdecec; }
+.admonition.caution > .admonition-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23cf222e'/%3E%3Crect x='10' y='20.5' width='28' height='7' rx='2' fill='%23fff'/%3E%3C/svg%3E"); }
+.admonition.example { border-color: #888; background-color: #f4f4f4; }
+.admonition.example > .admonition-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='8' y='3' width='32' height='42' rx='4' fill='%23777'/%3E%3Crect x='14' y='12' width='20' height='3.5' rx='1.5' fill='%23fff'/%3E%3Crect x='14' y='20' width='20' height='3.5' rx='1.5' fill='%23fff'/%3E%3Crect x='14' y='28' width='20' height='3.5' rx='1.5' fill='%23fff'/%3E%3Crect x='14' y='36' width='12' height='3.5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E"); }
