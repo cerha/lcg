@@ -1169,6 +1169,24 @@ class HtmlExport(unittest.TestCase):
         html = exporter.export(exporter.context(n, None))
         assert '<script type="module">%s</script>' % code in html
 
+    def test_admonitions(self):
+        content = lcg.Container(lcg.Parser().parse(
+            ">> .tip\nA tip.\n<<\n\n"
+            ">> .warning \"Beware\"\nDanger.\n<<\n\n"
+            ">> .other\nPlain.\n<<"
+        ))
+        exporter = lcg.HtmlExporter()
+        context = exporter.context(lcg.ContentNode('test', title='T', content=content), None)
+        assert content.export(context) == (
+            '<div class="admonition tip" role="note">'
+            '<span class="admonition-icon" role="img" aria-label="Tip"></span>'
+            '<p>A tip.</p></div>'
+            '<div class="admonition warning" aria-label="Beware" role="note">'
+            '<span class="admonition-icon" role="img" aria-label="Warning"></span>'
+            '<p>Danger.</p></div>'
+            '<div class="other"><p>Plain.</p></div>'
+        )
+
     def test_export(self):
         n = lcg.ContentNode('test', title='Test', content=lcg.Content(),
                             globals=dict(x='value of x'))

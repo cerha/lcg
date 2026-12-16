@@ -152,6 +152,23 @@ class Exporter(object):
     MATPLOTLIB_RESCALE_FACTOR = 1
     """Hack to improve matplotlib output in PDF.  See 'PDFExporter.MATPLOTLIB_RESCALE_FACTOR'."""
 
+    ADMONITIONS = (
+        ('note', _("Note")),
+        ('tip', _("Tip")),
+        ('warning', _("Warning")),
+        ('caution', _("Caution")),
+        ('example', _("Example")),
+    )
+    """Kinds of admonitions as pairs (name, label).
+
+    Admonitions are highlighted blocks of text, such as notes, tips or
+    warnings.  A container with one of the names (`>> .tip` etc. in LCG
+    structured text) is an admonition of the given kind (see
+    `_admonition()`).  The label names the kind for the reader where the
+    output can't express it otherwise (such as for screen readers).
+
+    """
+
     class Context(object):
         """Storage class containing complete data necessary for export.
 
@@ -841,6 +858,23 @@ class Exporter(object):
         return self._export_content(context, lcg.Content())
 
     # Container elements
+
+    def _admonition(self, element):
+        """Return the pair (name, label) of the admonition 'element' or None.
+
+        Arguments:
+          element (lcg.Container): The exported element.  Paragraphs and
+            headings are never admonitions.
+
+        Returns:
+          tuple: The first item of `ADMONITIONS` whose name is one of the
+          names of 'element', None when 'element' is not an admonition.
+
+        """
+        if isinstance(element, (lcg.Paragraph, lcg.Heading)):
+            return None
+        names = element.names()
+        return next((item for item in self.ADMONITIONS if item[0] in names), None)
 
     def _export_container(self, context, element):
         """Export given 'lcg.Container' element.

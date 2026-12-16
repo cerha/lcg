@@ -7,6 +7,12 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ## Unreleased
 
 ### HTML
+- Admonitions (containers named `note`, `tip`, `warning`, `caution` or
+  `example`, written `>> .tip` etc. in structured text, see
+  [`Exporter.ADMONITIONS`](lcg/export/export.py)) are exported with the
+  class `admonition` and displayed in colored frames with an icon by
+  `default.css`.  Screen readers announce them as notes and the icon by
+  the name of the kind ("Tip", "Warning").
 - `DropdownSelection` no longer supports the secondary choices left out
   without JavaScript (the fourth item of the choices), as no application
   needs them.

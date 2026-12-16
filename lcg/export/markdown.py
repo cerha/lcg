@@ -37,9 +37,10 @@ class MarkdownExporter(FileExporter, Exporter):
     elements as plain text.  The node title becomes the first level heading
     and sections become the headings of the following levels.
 
-    Containers with one of the names in `ALERTS` (`.note`, `.tip`, `.warning`
-    etc. in LCG structured text) are exported as GitHub alerts, containers
-    named in `QUOTES` (`.example`) as block quotes.
+    Admonitions (see `Exporter.ADMONITIONS`) and containers named
+    `.important` are exported as GitHub alerts of the type given by `ALERTS`
+    (`.tip` in LCG structured text becomes `[!TIP]`), the other admonitions
+    (`.example`) as plain block quotes.
 
     """
     _OUTPUT_FILE_EXT = 'md'
@@ -52,9 +53,6 @@ class MarkdownExporter(FileExporter, Exporter):
         'caution': 'CAUTION',
     }
     """Container names exported as GitHub alerts and the corresponding alert types."""
-
-    QUOTES = ('example',)
-    """Container names exported as plain block quotes."""
 
     _ESCAPE_MATCHER = re.compile(r'([\\`*\[\]<|])')
     _BLANK_LINES_MATCHER = re.compile(r'\n{3,}')
@@ -184,7 +182,7 @@ class MarkdownExporter(FileExporter, Exporter):
         if not isinstance(element, (lcg.Paragraph, lcg.Heading)):
             names = element.names()
             alert = next((self.ALERTS[name] for name in names if name in self.ALERTS), None)
-            if alert or any(name in self.QUOTES for name in names):
+            if alert or self._admonition(element):
                 label = element.label() if hasattr(element, 'label') else None
                 if label:
                     exported = self._block('**' + self.escape(label) + '**') + exported

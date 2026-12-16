@@ -1167,6 +1167,15 @@ class HtmlExporter(lcg.Exporter):
     def _export_container(self, context, element, wrap=None, **kwargs):
         result = self.concat(self._exported_container_content(context, element))
         attr = self._container_attr(element, **kwargs)
+        admonition = self._admonition(element)
+        if admonition:
+            # The icon of the kind (displayed by the style) is announced to
+            # screen readers by its label.
+            icon = self._generator.span('', cls='admonition-icon', role='img',
+                                        aria_label=admonition[1])
+            result = self.concat(icon, result)
+            attr['cls'] = 'admonition ' + attr['cls']
+            attr.setdefault('role', 'note')
         if wrap or attr:
             if wrap is None:
                 wrap = self._generator.div
