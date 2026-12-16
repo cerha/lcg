@@ -30,6 +30,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - New [`MarkdownExporter`](lcg/export/markdown.py) exporting content to
   Markdown.  Containers named `note`, `tip`, `important`, `warning` or
   `caution` become GitHub alerts, containers named `example` block quotes.
+- `TextExporter` exports itemized lists with single line items, it failed
+  on them.
 
 ## 0.9.5 (2026-11-26)
 

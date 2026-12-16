@@ -1496,6 +1496,17 @@ class ImsExport(unittest.TestCase):
         assert manifest[:19] == '<?xml version="1.0"'
 
 
+class TestTextExport:
+
+    def test_itemized_list(self):
+        content = lcg.Container(lcg.Parser().parse("Text:\n\n  * one\n  * two\n"))
+        node = lcg.ContentNode('x', title='', content=content)
+        exporter = lcg.TextExporter()
+        assert exporter.export(exporter.context(node, None)).strip() == (
+            'Text:\n\n\u2022 one\n\u2022 two'
+        )
+
+
 class TestMarkdownExport:
 
     def _export(self, text, title='Title'):

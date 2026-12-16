@@ -594,7 +594,7 @@ class Exporter(object):
         if init_indentation is None:
             init_indentation = indentation
         lines = exported.split('\n')
-        if lines:
+        if len(lines) > first_indented:
             space = ' ' * indentation
             lines = (lines[:first_indented] +
                      [' ' * init_indentation + lines[first_indented]] +
