@@ -7,6 +7,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ## Unreleased
 
 ### HTML
+- `TableOfContents` has the new argument `foldable`: the items with
+  subitems from given level of the hierarchy on are collapsed and expanded
+  by the user as in `FoldableTree`.
 - The default style (`default.css`) is more modern: the native font of the
   system, a looser line spacing, smaller headings separated more from the
   preceding content, underlined links with an offset, code on a light

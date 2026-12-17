@@ -1098,6 +1098,12 @@ To change money between two currencies you need to know the ____ rate.
 
 class HtmlExport(unittest.TestCase):
 
+    def test_foldable_table_of_contents(self):
+        assert lcg.TableOfContents().foldable() is None
+        assert lcg.TableOfContents(foldable=False).foldable() is None
+        assert lcg.TableOfContents(foldable=True).foldable() == 1
+        assert lcg.TableOfContents(foldable=2).foldable() == 2
+
     def test_generator(self):
         g = lcg.HtmlGenerator(sorted_attributes=True)
         # Tags with trivial export.
@@ -2968,6 +2974,33 @@ class TestLandingInBrowser:
         page.locator('#field').click()
         page.wait_for_timeout(1000)
         playwright.sync_api.expect(page.locator('#field')).to_be_focused()
+
+
+@pytest.mark.browser
+def test_foldable_table_of_contents_in_browser(load_content):
+    page = load_content(lcg.Container((
+        lcg.TableOfContents(title='Contents', foldable=2),
+        lcg.Section('Part', (
+            lcg.Section('Fields', (
+                lcg.Section('Name', lcg.p('The name.'), id='name'),
+                lcg.Section('Date', lcg.p('The date.'), id='date'),
+            ), id='fields'),
+            lcg.Section('Notes', lcg.p('Without subsections.'), id='notes'),
+        )),
+    )), resource_dirs=browser_resource_dirs)
+    toc = page.locator('.table-of-contents')
+    # The top level is not foldable (expanded).
+    playwright.sync_api.expect(toc.locator('.expander')).to_have_count(1)
+    name = toc.get_by_role('treeitem', name='Name')
+    playwright.sync_api.expect(toc.get_by_role('treeitem', name='Fields')).to_be_visible()
+    playwright.sync_api.expect(toc.get_by_role('treeitem', name='Notes')).to_be_visible()
+    playwright.sync_api.expect(name).to_be_hidden()
+    toc.get_by_role('treeitem', name='Fields').focus()
+    page.keyboard.press('ArrowRight')
+    playwright.sync_api.expect(name).to_be_visible()
+    assert name.get_attribute('href') == '#name'
+    name.click()
+    assert page.url.endswith('#name')
 
 
 @pytest.mark.browser

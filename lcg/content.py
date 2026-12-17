@@ -1549,7 +1549,8 @@ class TableOfContents(Content):
     """
     _TOC_ITEM_TYPE = Content
 
-    def __init__(self, item=None, title=None, depth=None, detailed=True, **kwargs):
+    def __init__(self, item=None, title=None, depth=None, detailed=True, foldable=None,
+                 **kwargs):
         """Arguments:
           item -- the place where to start in the content hierarchy tree as a
             'Container' instance instance or None.  If not None, the table of
@@ -1565,6 +1566,13 @@ class TableOfContents(Content):
             ('True') or only 'lcg.ContentNode' hierarchy ('False') of the leaf
             nodes of the node tree will be included in the index.  This argument
             has no effect when 'item' is a 'Container' instance.
+          foldable -- the level of the hierarchy from which the items with
+            subitems are initially collapsed and can be expanded by the user in
+            the HTML output (the table is displayed as a 'lcg.FoldableTree').
+            Level 1 are the top level items, so 1 collapses everything, 2 keeps
+            the top level items expanded and collapses their subitems etc.
+            True is the same as 1.  None or False means no folding.  Useful
+            for long tables, such as when the sections have many subsections.
 
           All other arguments have the same meaning as in the parent class constructor.
 
@@ -1573,10 +1581,12 @@ class TableOfContents(Content):
         assert title is None or isinstance(title, str)
         assert depth is None or isinstance(depth, int)
         assert isinstance(detailed, bool)
+        assert foldable is None or isinstance(foldable, int) and foldable >= 0, foldable
         self._item = item
         self._title = title
         self._depth = depth
         self._detailed = detailed
+        self._foldable = None if foldable is False else int(foldable) if foldable else None
         super(TableOfContents, self).__init__(**kwargs)
 
     def _root_item(self):
@@ -1592,6 +1602,10 @@ class TableOfContents(Content):
     def title(self):
         """Return the value of 'title' as passed to the constructor."""
         return self._title
+
+    def foldable(self):
+        """Return the level from which the items are foldable as int or None (see constructor)."""
+        return self._foldable
 
     def items(self, lang):
         """Return the hierarchy of items present in the table of contents.

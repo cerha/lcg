@@ -1297,16 +1297,42 @@ class HtmlExporter(lcg.Exporter):
                     name = None
                 uri_kwargs = dict(local=(parent is item.parent()))
             uri = context.uri(item, **uri_kwargs)
+            if element.foldable():
+                # The markup of 'lcg.FoldableTree' (see its JavaScript counterpart).
+                return g.a((g.span('', cls='icon'), g.span(item.heading().export(context),
+                                                           cls='label')),
+                           href=uri, name=name, title=descr, cls='item')
             return g.a(item.heading().export(context), href=uri, name=name, title=descr)
 
-        def make_toc(items):
+        def expander(item):
+            labels = [context.translate(x) + ' ' + item.title() for x in (_("Expand"),
+                                                                        _("Collapse"))]
+            return g.a((g.span('', cls='icon'), g.span(labels[0], cls='label')),
+                       data_expand_label=labels[0], data_collapse_label=labels[1],
+                       role='button', title=labels[0], tabindex=-1, cls='expander')
+
+        def make_toc(items, level=1):
             if len(items) == 0:
                 return g.escape('')
+            elif element.foldable():
+                foldable = level >= element.foldable()
+                return g.ul([g.template('')] + [
+                    g.li((toc_link(item), expander(item) if subitems and foldable else '',
+                          make_toc(subitems, level + 1)),
+                         cls='foldable collapsed' if subitems and foldable else None)
+                    for item, subitems in items
+                ], cls='level-%d' % level)
             else:
                 return g.ul([g.li((toc_link(item), make_toc(subitems)), cls="i%d" % (i + 1,))
                              for i, (item, subitems) in enumerate(items)])
 
         result = make_toc(element.items(context.lang()))
+        if element.foldable():
+            for resource in ('jquery.min.js', 'jed.min.js', 'lcg.js', 'lcg-widgets.css'):
+                context.resource(resource)
+            element_id = context.unique_id()
+            result = g.concat(g.div(result, id=element_id, cls='foldable-tree-widget'),
+                              g.script(g.js_call('new lcg.FoldableTree', element_id)))
         title = element.title()
         if title is not None:
             g = self._generator
