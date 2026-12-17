@@ -7,9 +7,14 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ## Unreleased
 
 ### HTML
+- `CollapsiblePane` has a new look: the title is a subdued rounded button
+  with a chevron, the expanded content is marked by a line on its left side
+  (`lcg-widgets.css`).
 - Fixed lists in definitions (such as a list at the end of a description in
   a definition list) displayed without margins, glued to the following
   term (`default.css`).
+- Fixed a collapsed `CollapsiblePane` glued to the following content
+  (`lcg-widgets.css`).
 
 ## 0.9.6 (2026-12-16)
 

@@ -778,6 +778,12 @@
     -webkit-box-shadow: rgba(0, 0, 0, .6) 1px 1px 12px;
 }
 
+/* Separate the pane from the surrounding content like a paragraph (the
+   title has no margins, so a collapsed pane was glued to the following
+   content). */
+.collapsible-pane-widget {
+    margin: 1em 0;
+}
 .collapsible-pane-widget .collapsible-pane-heading {
     display: inline-block;
     font-size: 1.1em;
@@ -811,13 +817,75 @@
 .collapsible-pane-widget .pane-title {
     cursor: pointer;
 }
-.collapsible-section-widget .collapsible-section-heading .icon,
-.collapsible-pane-widget .pane-title .icon {
+.collapsible-section-widget .collapsible-section-heading .icon {
     margin-left: 4px;
 }
-.collapsible-pane-widget .pane-title a,
 .collapsible-section-widget .collapsible-section-heading > a {
     text-decoration: none;
+}
+/* The pane title is a small rounded button with a chevron before the label
+   turning down when expanded.  The expanded content is marked by a line on
+   its left side to make apparent where it belongs. */
+.collapsible-pane-widget .pane-title a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .3em;
+    font-size: .875em;
+    line-height: 1.5;
+    /* The text appears higher than centered with equal paddings (in most
+       fonts, the exact shift depends on the font, see below). */
+    padding: .06em .8em .04em .5em;
+    border: 1px solid rgba(0, 0, 0, .25);
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+}
+/* Where supported, the label is trimmed to the height of the capital letters
+   above the baseline, so equal paddings center it exactly in any font. */
+@supports (text-box: trim-both cap alphabetic) {
+    .collapsible-pane-widget .pane-title a {
+        padding: .45em .8em .45em .5em;
+    }
+    .collapsible-pane-widget .pane-title a .label {
+        text-box: trim-both cap alphabetic;
+    }
+}
+.collapsible-pane-widget .pane-title a:hover {
+    background-color: rgba(0, 0, 0, .05);
+    border-color: rgba(0, 0, 0, .4);
+}
+.collapsible-pane-widget .pane-title a .icon {
+    order: -1;
+    /* The icon stands on the baseline and is as high as the capital letters,
+       so it is centered on them in any font. */
+    width: .7em;
+    height: .7em;
+    width: 1cap;
+    height: 1cap;
+    -webkit-mask-image: var(--lcg-arrow-right-icon);
+    mask-image: var(--lcg-arrow-right-icon);
+    transition: transform .2s;
+}
+.collapsible-pane-widget.expanded > .pane-title a .icon {
+    -webkit-mask-image: var(--lcg-arrow-right-icon);
+    mask-image: var(--lcg-arrow-right-icon);
+    transform: rotate(90deg);
+}
+.collapsible-pane-widget .pane-content {
+    margin-top: .6em;
+    padding-left: .9em;
+    border-left: 2px solid rgba(0, 0, 0, .2);
+}
+.collapsible-pane-widget .pane-content > :first-child {
+    margin-top: 0;
+}
+.collapsible-pane-widget .pane-content > :last-child {
+    margin-bottom: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .collapsible-pane-widget .pane-title a .icon {
+        transition: none;
+    }
 }
 .collapsible-section-widget .collapsible-section-heading > a {
     color: inherit;

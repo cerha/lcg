@@ -2986,6 +2986,24 @@ def test_list_margins_in_browser(load_content):
 
 
 @pytest.mark.browser
+def test_collapsible_pane_margins_in_browser(load_content):
+    page = load_content(lcg.Container((
+        lcg.CollapsiblePane('Details', lcg.p('Hidden.'), id='pane'),
+        lcg.p('Following.'),
+    )), resource_dirs=browser_resource_dirs + (
+        os.path.join(os.path.dirname(__file__), '..', 'resources', 'css'),
+    ))
+    assert page.locator('#pane').evaluate('e => getComputedStyle(e).marginBottom') != '0px'
+    # The icon is as high as the capital letters and stands on the baseline,
+    # so it is centered in the title button when the label is centered.
+    offset = page.locator('#pane .pane-title a').evaluate('''a => {
+        const r = a.getBoundingClientRect(), i = a.querySelector('.icon').getBoundingClientRect();
+        return (i.top + i.bottom) / 2 - (r.top + r.bottom) / 2;
+    }''')
+    assert abs(offset) < 0.1
+
+
+@pytest.mark.browser
 class TestForcedColorsInBrowser:
 
     @pytest.fixture(autouse=True)
