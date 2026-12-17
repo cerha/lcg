@@ -1,7 +1,11 @@
 /* Generic content styles */
 html, body {
     background: #fff;
-    font-family: sans-serif;
+    color: #1f1f1f;
+    /* The native font of the system (the same as in the user interface). */
+    font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, Cantarell, "Noto Sans",
+                 sans-serif;
+    line-height: 1.5;
 }
 
 /* Keyboard focus indication for the whole page.
@@ -17,16 +21,38 @@ html, body {
     outline: 2px solid currentColor;
     outline-offset: 2px;
 }
-h1 { font-size: 2.0em; }
-h2 { font-size: 1.8em; }
-h3 { font-size: 1.6em; }
-h4 { font-size: 1.4em; margin-top: 0.2em; margin-bottom: 0.1em; }
-h5 { font-size: 1.3em; margin-top: 0.2em; margin-bottom: 0.1em; }
-h6 { font-size: 1.2em; margin-top: 0.2em; margin-bottom: 0.1em; }
-h7,h8,h9 { font-size: 1.1em; }
+/* The headings are separated more from the preceding content than from the
+   following one, which they belong to. */
+h1, h2, h3, h4, h5, h6, h7, h8, h9 {
+    line-height: 1.25;
+    margin-top: 1.4em;
+    margin-bottom: .5em;
+}
+h1 { font-size: 1.75em; }
+h2 { font-size: 1.45em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.1em; }
+h5, h6, h7, h8, h9 { font-size: 1em; }
 
-a:link, a:visited { color: #04b; }
-a:hover, .speaking-text:hover { color: #f60; }
+a:link, a:visited { color: #1a5fa8; }
+a:hover, .speaking-text:hover { color: #0b3d75; }
+a {
+    text-underline-offset: .15em;
+}
+
+code, kbd, samp, pre {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    font-size: .9em;
+}
+code {
+    background-color: #f0f1f2;
+    border-radius: 4px;
+    padding: .1em .35em;
+}
+pre code {
+    background-color: transparent;
+    padding: 0;
+}
 a.backref, a:link.backref {
     color: #000;
     text-decoration: none;
@@ -148,15 +174,14 @@ table.lcg-table caption {
     animation-timeline: scroll(self inline);
 }
 .table-of-contents {
-    border: solid #c8ccd0;
-    border-width: 1px 0;
-    background: #f0f0f0;
+    background: #f6f7f8;
+    border-radius: 8px;
     margin: 1em 0;
-    padding: 3pt;
+    padding: .6em 1em;
     clear: both;
 }
 .table-of-contents ul {
-    margin-top: 3pt;
+    margin-top: .3em;
     margin-bottom: 0;
 }
 

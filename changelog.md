@@ -7,6 +7,10 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ## Unreleased
 
 ### HTML
+- The default style (`default.css`) is more modern: the native font of the
+  system, a looser line spacing, smaller headings separated more from the
+  preceding content, underlined links with an offset, code on a light
+  background and a lighter table of contents.
 - `CollapsiblePane` has a new look: the title is a subdued rounded button
   with a chevron, the expanded content is marked by a line on its left side
   (`lcg-widgets.css`).
