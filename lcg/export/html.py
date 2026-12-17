@@ -1214,6 +1214,14 @@ class HtmlExporter(lcg.Exporter):
             if backref:
                 exported_heading = self._generator.a(exported_heading, href="#" + backref,
                                                      cls='backref')
+            if element.labels():
+                labels = []
+                for label in element.labels():
+                    labels.extend((' ' if labels else '',
+                                   label.export(context) if isinstance(label, lcg.Content)
+                                   else g.span(label, cls='section-label')))
+                exported_heading = g.concat(exported_heading, ' ',
+                                            g.span(g.concat(*labels), cls='section-labels'))
             attr = self._container_attr(element)
             # Replace the 'cls' attribute, because it will be used in the parent HTML tag.
             attr['cls'] = 'section-container section-level-%d' % level

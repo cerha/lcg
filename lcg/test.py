@@ -1104,6 +1104,19 @@ class HtmlExport(unittest.TestCase):
         assert lcg.TableOfContents(foldable=True).foldable() == 1
         assert lcg.TableOfContents(foldable=2).foldable() == 2
 
+    def test_section_labels(self):
+        content = lcg.Container((
+            lcg.TableOfContents(),
+            lcg.Section('A', lcg.p('x'), id='a', labels=('new', lcg.strong('<x>'))),
+        ))
+        exporter = lcg.HtmlExporter()
+        html = content.export(exporter.context(lcg.ContentNode('t', content=content), 'en'))
+        # The labels are in the heading, but not in the table of contents.
+        assert '<a href="#a" name="backref-a">A</a>' in html
+        assert ('<h2><a href="#backref-a" class="backref">A</a> '
+                '<span class="section-labels"><span class="section-label">new</span> '
+                '<strong>&lt;x&gt;</strong></span></h2>') in html
+
     def test_generator(self):
         g = lcg.HtmlGenerator(sorted_attributes=True)
         # Tags with trivial export.

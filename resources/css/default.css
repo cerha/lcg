@@ -57,6 +57,21 @@ a.backref, a:link.backref {
     color: #000;
     text-decoration: none;
 }
+/* Labels after section headings (see the argument 'labels' of 'lcg.Section'). */
+.section-labels {
+    margin-left: .4em;
+}
+.section-label {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: normal;
+    line-height: 1.4;
+    color: #555;
+    border: 1px solid #c8c8c8;
+    border-radius: 999px;
+    padding: 0 .6em;
+    vertical-align: .15em;
+}
 
 .hidden { display: none; }
 

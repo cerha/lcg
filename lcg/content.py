@@ -1440,7 +1440,7 @@ class Section(Container):
     _ID_PREFIX = 'sec'
 
     def __init__(self, title, content, heading=None, id=None, anchor=None,
-                 descr=None, in_toc=True, **kwargs):
+                 descr=None, in_toc=True, labels=(), **kwargs):
         """Arguments:
 
           title -- plain text section title; str
@@ -1454,6 +1454,13 @@ class Section(Container):
           anchor -- deprecated - use 'id' instead.
           in_toc -- a boolean flag indicating whether this section is supposed
             to be included in the Table of Contents
+          labels -- sequence of labels displayed after the heading in the
+            HTML output, such as properties or states of the described subject
+            ("required", "deprecated"...).  Strings are displayed as labels
+            (styled by the CSS class 'section-label'), 'Content' instances as
+            they are (such as an icon link related to the section).  The labels
+            are not a part of the section title, so they don't appear in the
+            table of contents or other references to the section.
 
           Other keyword arguments are defined by parent classes.
 
@@ -1463,11 +1470,13 @@ class Section(Container):
             id = anchor
         assert isinstance(title, str), title
         assert heading is None or isinstance(heading, Content), heading
+        assert all(isinstance(x, (str, Content)) for x in labels), labels
         assert isinstance(in_toc, bool), in_toc
         self._title = title
         self._in_toc = in_toc
         self._descr = descr
         self._heading = heading or TextContent(title)
+        self._labels = tuple(labels)
         super(Section, self).__init__(content, id=id, **kwargs)
 
     def section_path(self):
@@ -1497,6 +1506,10 @@ class Section(Container):
 
         """
         return Heading(self._heading, level=len(self.section_path()) + 1)
+
+    def labels(self):
+        """Return the value of 'labels' as passed to the constructor as a tuple."""
+        return self._labels
 
     def in_toc(self):
         """Return true if the section is supposed to appear in TOC."""
