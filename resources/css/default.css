@@ -171,6 +171,18 @@ table.lcg-table caption {
 dl dt {
     font-weight: bold;
 }
+/* The browsers' default style removes the margins of lists nested in other
+   lists, including definition lists, which glues a list at the end of a
+   definition to the following term.  Only the lists within list items stay
+   without margins. */
+dd ul, dd ol {
+    margin-top: 1em;
+    margin-bottom: 1em;
+}
+li ul, li ol {
+    margin-top: 0;
+    margin-bottom: 0;
+}
 dl dt .citation {
     font-style: normal;
 }

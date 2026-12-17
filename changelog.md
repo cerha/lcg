@@ -4,6 +4,13 @@ All notable user visible changes to LCG.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
+## Unreleased
+
+### HTML
+- Fixed lists in definitions (such as a list at the end of a description in
+  a definition list) displayed without margins, glued to the following
+  term (`default.css`).
+
 ## 0.9.6 (2026-12-16)
 
 ### HTML

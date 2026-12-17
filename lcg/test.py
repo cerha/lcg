@@ -2971,6 +2971,21 @@ class TestLandingInBrowser:
 
 
 @pytest.mark.browser
+def test_list_margins_in_browser(load_content):
+    page = load_content(lcg.HtmlContent(
+        '<dl><dt>Term</dt><dd id="definition"><p>Definition.</p>'
+        '<ul><li>Item<ul id="nested"><li>Nested item</li></ul></li></ul></dd>'
+        '<dt>Next term</dt></dl>'
+    ), resource_dirs=(os.path.join(os.path.dirname(__file__), '..', 'resources', 'css'),),
+        styles=('default.css',))
+
+    def margin(selector):
+        return page.locator(selector).evaluate('e => getComputedStyle(e).marginBottom')
+    assert margin('#definition > ul') != '0px'
+    assert margin('#nested') == '0px'
+
+
+@pytest.mark.browser
 class TestForcedColorsInBrowser:
 
     @pytest.fixture(autouse=True)
