@@ -10,6 +10,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - `CollapsiblePane` has a new look: the title is a subdued rounded button
   with a chevron, the expanded content is marked by a line on its left side
   (`lcg-widgets.css`).
+- New icon `open-link-icon` (an arrow pointing up and to the right in
+  a circle) for links opening a related page.
 - Fixed lists in definitions (such as a list at the end of a description in
   a definition list) displayed without margins, glued to the following
   term (`default.css`).

@@ -127,6 +127,9 @@
     --lcg-expand-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3v10M3 8h10'/></svg>");
     /* Collapse: a minus sign. */
     --lcg-collapse-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h10'/></svg>");
+    /* Open a related page: an arrow pointing up and to the right in a circle
+       (one image, so that the arrow is always centered in the circle). */
+    --lcg-open-link-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='8' r='7.4' stroke-width='1.1'/><path d='M5.3 10.7L10.7 5.3M6.2 5.3h4.5v4.5' stroke-width='1.6'/></svg>");
     /* Close: a small cross (with a wider padding than 'remove'). */
     --lcg-close-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 3.5l5 5M8.5 3.5l-5 5'/></svg>");
 }
@@ -138,7 +141,7 @@
 .download-icon, .publish-icon, .upload-icon, .reply-icon, .quote-icon, .feed-icon,
 .print-icon, .loading-icon,
 .play-icon, .pause-icon, .fast-forward-icon, .rewind-icon, .volume-down-icon, .volume-up-icon,
-.arrow-left-icon, .arrow-right-icon, .arrow-up-icon, .arrow-down-icon {
+.arrow-left-icon, .arrow-right-icon, .arrow-up-icon, .arrow-down-icon, .open-link-icon {
     display: inline-block;
     width: 1em;
     height: 1em;
@@ -319,6 +322,10 @@
 .arrow-down-icon {
     -webkit-mask-image: var(--lcg-arrow-down-icon);
     mask-image: var(--lcg-arrow-down-icon);
+}
+.open-link-icon {
+    -webkit-mask-image: var(--lcg-open-link-icon);
+    mask-image: var(--lcg-open-link-icon);
 }
 /* The message icons have their own colors and a larger size by default. */
 .info-icon, .success-icon, .error-icon, .warning-icon {
