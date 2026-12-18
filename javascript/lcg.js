@@ -696,7 +696,7 @@ lcg.FoldableTree = class extends lcg.Menu {
             this._collapse_item(item)
         }
         const data = this._data(item)
-        if (data.submenu.length) {
+        if (data.submenu) {
             this._expand_recursively(data.submenu[0], expand)
         }
         if (data.next) {

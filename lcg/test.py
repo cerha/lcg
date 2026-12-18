@@ -3017,6 +3017,29 @@ def test_foldable_table_of_contents_in_browser(load_content):
 
 
 @pytest.mark.browser
+def test_foldable_tree_full_expansion_in_browser(load_content):
+    def node(id, children=()):
+        return lcg.ContentNode(id, title=id.capitalize(), content=lcg.Content(),
+                               foldable=True, children=children)
+    # The first item has no subitems.
+    tree = node('root', (
+        node('leaf'),
+        node('fruits', (node('apple'), node('pear', (node('seed'),)))),
+    ))
+    page = load_content(lcg.FoldableTree(tree, tooltip='Expand all'),
+                        resource_dirs=browser_resource_dirs)
+    menu = page.locator('.foldable-tree-widget')
+    apple = menu.get_by_role('treeitem', name='Apple')
+    seed = menu.get_by_role('treeitem', name='Seed')
+    playwright.sync_api.expect(apple).to_be_hidden()
+    button = menu.get_by_role('button', name='Expand all')
+    button.click()
+    playwright.sync_api.expect(seed).to_be_visible()
+    button.click()
+    playwright.sync_api.expect(apple).to_be_hidden()
+
+
+@pytest.mark.browser
 def test_list_margins_in_browser(load_content):
     page = load_content(lcg.HtmlContent(
         '<dl><dt>Term</dt><dd id="definition"><p>Definition.</p>'

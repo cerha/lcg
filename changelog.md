@@ -4,6 +4,12 @@ All notable user visible changes to LCG.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
+## Unreleased
+
+### HTML
+- Fixed the button expanding or collapsing the whole `FoldableTree` at once
+  doing nothing (a JavaScript error at the first item without subitems).
+
 ## 0.9.7 (2026-12-17)
 
 ### HTML
