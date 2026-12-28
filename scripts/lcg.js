@@ -196,7 +196,7 @@ return false}
 _toggle_expansion(item){if(item.closest('li').hasClass('collapsed')){this._expand_item(item)}else{this._collapse_item(item)}}
 _expand_recursively(item,expand){if(expand){this._expand_item(item)}else{this._collapse_item(item)}
 const data=this._data(item)
-if(data.submenu.length){this._expand_recursively(data.submenu[0],expand)}
+if(data.submenu){this._expand_recursively(data.submenu[0],expand)}
 if(data.next){this._expand_recursively(data.next,expand)}}
 _next_item(item){let next
 const data=this._data(item)
