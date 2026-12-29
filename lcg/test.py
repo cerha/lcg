@@ -26,6 +26,7 @@ import os
 import re
 import string
 import unittest
+import unittest.mock
 import zipfile
 import pytest
 import tempfile
@@ -520,6 +521,214 @@ class ContentNode(unittest.TestCase):
         assert n.resource('a.png') is img
         assert n.resource('b.png') is None
         assert n.resources() == (img,)
+
+
+class SectionIds(unittest.TestCase):
+
+    def _section(self, title, *content, **kwargs):
+        return lcg.Section(title, content, **kwargs)
+
+    def _ids(self, *content):
+        def ids(sections):
+            for section in sections:
+                yield section.id()
+                yield from ids(section.sections())
+        return list(ids(lcg.Container(content).sections()))
+
+    def test_title(self):
+        s = self._section
+        for title, section_id in (
+                ('Hledání protistran', 'sec-hledani-protistran'),
+                ('  Two   spaces ', 'sec-two-spaces'),
+                ('Import - export', 'sec-import-export'),
+                ('Import – export', 'sec-import-export'),
+                ('E-mail', 'sec-email'),
+                ('snake_case', 'sec-snake-case'),
+                ('Введение API', 'sec-api'),
+        ):
+            assert self._ids(s(title)) == [section_id]
+
+    def test_position_independence(self):
+        s = self._section
+        assert self._ids(s('A', s('B'))) == ['sec-a', 'sec-b']
+        assert self._ids(s('New'), s('Renamed', s('X'), s('B'))) == [
+            'sec-new', 'sec-renamed', 'sec-x', 'sec-b']
+
+    def test_repeated_titles(self):
+        s = self._section
+        assert self._ids(s('A', s('Note')), s('Note', s('note!')), s('B', s('Note'))) == [
+            'sec-a', 'sec-note', 'sec-note-2', 'sec-note-3', 'sec-b', 'sec-note-4']
+        # The suffix must not take the id of another section.
+        assert self._ids(s('Fee'), s('Fee'), s('Fee 2'), s('Fee 2')) == [
+            'sec-fee', 'sec-fee-3', 'sec-fee-2', 'sec-fee-2-2']
+
+    def test_explicit_ids(self):
+        s = self._section
+        assert self._ids(s('A'), s('A', id='x'), s('B', s('C', id='sec-a')), s('A')) == [
+            'sec-a-2', 'x', 'sec-b', 'sec-a', 'sec-a-3']
+        # The ids of containers and anchors belong to the same page.
+        assert self._ids(s('A'), lcg.Container(lcg.p('x'), id='sec-a')) == ['sec-a-2']
+        assert self._ids(s('A'), lcg.p(lcg.Anchor('sec-a'))) == ['sec-a-2']
+
+    def test_unusable_titles(self):
+        s = self._section
+        assert self._ids(s('A'), s('Введение', s('Б'), s('B'), s('...')), s('')) == [
+            'sec-a', 'sec2', 'sec2.1', 'sec-b', 'sec2.3', 'sec3']
+        assert self._ids(s('A', id='sec2'), s('Б')) == ['sec2', 'sec2-2']
+
+    def test_positional_ids(self):
+        def ids(sections):
+            for section in sections:
+                yield section.positional_id()
+                yield from ids(section.sections())
+        s = self._section
+        content = lcg.Container((
+            s('A', s('B'), s('C', s('D'))),
+            s('E', s('F'), id='intro'),
+            s('Б'),
+        ))
+        assert list(ids(content.sections())) == [
+            'sec1', 'sec1.1', 'sec1.2', 'sec1.2.1', 'sec2', 'intro.1', 'sec3']
+        assert content.sections()[2].id() == 'sec3'
+
+    def test_find_section(self):
+        s = self._section
+        inner = s('B')
+        outer = s('A', inner)
+        explicit = s('C', id='c')
+        node = lcg.ContentNode('test', content=lcg.Container((outer, explicit)))
+        for section, section_ids in ((outer, ('sec-a', 'sec1')),
+                                     (inner, ('sec-b', 'sec1.1')),
+                                     (explicit, ('c', 'sec2')),
+                                     (None, ('sec-c', 'sec3', 'x'))):
+            for section_id in section_ids:
+                assert node.find_section(None, section_id) is section
+        # An explicit id has precedence over the position of another section.
+        explicit = s('B', id='sec1')
+        node = lcg.ContentNode('test', content=lcg.Container((s('A'), explicit)))
+        assert node.find_section(None, 'sec1') is explicit
+
+    def test_nested_containers(self):
+        s = self._section
+        first, second, third = s('A'), s('A'), s('A')
+        lcg.Container((
+            lcg.Container(first),
+            lcg.DefinitionList(((lcg.p('x'), second),)),
+            lcg.Container(lcg.Container(third)),
+        ))
+        assert [x.id() for x in (first, second, third)] == ['sec-a', 'sec-a-2', 'sec-a-3']
+
+    def test_order_of_calls(self):
+        s = self._section
+        sections = [s('A') for i in range(3)]
+        assert [x.id() for x in sections] == ['sec-a'] * 3
+        lcg.Container(sections)
+        assert [x.id() for x in reversed(sections)] == ['sec-a-3', 'sec-a-2', 'sec-a']
+
+    def test_without_node(self):
+        section = self._section('A', self._section('B'))
+        assert section.parent() is None
+        assert section.id() == section.anchor() == 'sec-a'
+        assert section.sections()[0].id() == 'sec-b'
+
+    def test_translatable_title(self):
+        title = lcg.TranslatableText("Section %s", 'One', _domain='test')
+        for x in (title, title + '!', lcg.concat(title, '')):
+            assert self._ids(self._section(x)) == ['sec-section-one']
+
+    def test_language_variants(self):
+        def content(*titles):
+            return lcg.Container([self._section(title) for title in titles])
+        node = lcg.ContentNode('test', content=content('Default'), variants=(
+            lcg.Variant('en', content=content('Introduction', 'Example', 'Example')),
+            lcg.Variant('cs', content=content('Úvod', 'Example')),
+        ))
+        for lang, section_ids in (
+                ('en', ['sec-introduction', 'sec-example', 'sec-example-2']),
+                ('cs', ['sec-uvod', 'sec-example']),
+                ('de', ['sec-default']),
+        ):
+            sections = node.content(lang).sections()
+            assert [x.id() for x in sections] == section_ids
+            assert [node.find_section(lang, x) for x in section_ids] == sections
+        assert node.find_section('cs', 'sec-introduction') is None
+
+    def test_computed_once(self):
+        # Computing the ids again for each section would be too slow on long pages.
+        calls = []
+
+        class Section(lcg.Section):
+            def _title_id(self):
+                calls.append(self)
+                return super()._title_id()
+        sections = [Section('A', [Section('B', ()) for j in range(10)]) for i in range(10)]
+        assert len(set(self._ids(*sections))) == 110
+        assert len(calls) == 110
+
+    def _node(self):
+        s = self._section
+        return lcg.ContentNode('test', title='Test', content=lcg.Container((
+            lcg.TableOfContents(),
+            s('Úvod', s('Příklad', lcg.p('x'))),
+            s('Popis', s('Příklad', lcg.p(lcg.Link('#sec-uvod')))),
+        )), resource_provider=lcg.ResourceProvider())
+
+    def _check_html(self, html, toc=True):
+        ids = re.findall(r'<section[^>]* id="([^"]+)"', html)
+        assert ids == ['sec-uvod', 'sec-priklad', 'sec-popis', 'sec-priklad-2']
+        assert re.findall(r'<section[^>]*><span id="([^"]+)"></span>', html) == [
+            'sec1', 'sec1.1', 'sec2', 'sec2.1']
+        # The links of the table of contents precede the link in the text.
+        assert [x.split('#')[1] for x in re.findall(r'href="([^"]*#sec-[^"]*)"', html)] == (
+            (ids if toc else []) + ['sec-uvod'])
+
+    def test_html_export(self):
+        exporter = lcg.HtmlExporter()
+        context = exporter.context(self._node(), 'cs')
+        self._check_html(context.localize(exporter.export(context)))
+
+    def test_html_export_of_positional_id(self):
+        # The same id must not be present twice.
+        node = lcg.ContentNode('test', content=self._section('Б', lcg.p('x')))
+        context = lcg.HtmlExporter().context(node, 'en')
+        html = context.localize(node.content('en').export(context))
+        assert re.findall(r' id="([^"]+)"', html) == ['sec1']
+
+    def test_epub_export(self):
+        exporter = lcg.EpubExporter()
+        epub = exporter.export(exporter.context(self._node(), 'cs'))
+        archive = zipfile.ZipFile(io.BytesIO(epub))
+        # The exporter leaves out tables of contents within the content.
+        self._check_html(archive.read('rsrc/test.xhtml').decode('utf-8'), toc=False)
+
+    def test_pdf_export(self):
+        names = []
+        link_target_export = lcg.export.pdf.LinkTarget._export
+
+        def export(element, context):
+            result = link_target_export(element, context)
+            names.append(tuple(re.findall(r'<a name="([^"]+)"/>', result)))
+            return result
+        exporter = lcg.PDFExporter()
+        with unittest.mock.patch.object(lcg.export.pdf.LinkTarget, '_export', export):
+            exporter.export(exporter.context(self._node(), 'cs'))
+        # The content may be exported repeatedly.
+        assert list(dict.fromkeys(names)) == [
+            ('test-sec-uvod', 'test-sec1'),
+            ('test-sec-priklad', 'test-sec1.1'),
+            ('test-sec-popis', 'test-sec2'),
+            ('test-sec-priklad-2', 'test-sec2.1'),
+        ]
+
+    def test_notebook(self):
+        sections = [self._section('Tab', lcg.p('x')) for i in range(2)]
+        node = lcg.ContentNode('test', content=lcg.Notebook(sections, active='sec-tab-2'),
+                               resource_provider=lcg.ResourceProvider())
+        context = lcg.HtmlExporter().context(node, 'en')
+        html = context.localize(node.content('en').export(context))
+        assert re.findall(r'<section[^>]* id="([^"]+)"', html) == ['sec-tab', 'sec-tab-2']
+        assert re.findall(r'<a [^>]*href="#([^"]+)"', html) == ['sec-tab', 'sec-tab-2']
+        assert re.findall(r'<a [^>]*class="current"[^>]*>', html)[0].count('#sec-tab-2') == 1
 
 
 class Resources(unittest.TestCase):
@@ -1252,13 +1461,13 @@ class HtmlExport(unittest.TestCase):
             (lcg.container('blah', id='foo', name='bar'),
              '<div class="bar" id="foo">blah</div>'),
             (lcg.sec('Section', 'blah'),
-             ('<section class="section section-level-2 default-section" id="sec1">'
+             ('<section class="section section-level-2 default-section" id="sec-section"><span id="sec1"></span>'
               '<div class="section-container section-level-2">'
               '<div class="section-heading section-level-2"><h2>Section</h2></div>'
               '<div class="section-content section-level-2">'
               '<div class="section-content-wrapper">blah</div></div></div></section>')),
             (lcg.sec('Section', 'blah', id='foo', heading='The Section'),
-             ('<section class="section section-level-2 default-section" id="foo">'
+             ('<section class="section section-level-2 default-section" id="foo"><span id="sec1"></span>'
               '<div class="section-container section-level-2">'
               '<div class="section-heading section-level-2"><h2>The Section</h2></div>'
               '<div class="section-content section-level-2">'
@@ -2938,6 +3147,14 @@ class TestNotebookInBrowser:
         assert [tabs.nth(i).get_attribute('aria-selected') for i in range(3)] == \
             ['false', 'true', 'false']
         assert [tabs.nth(i).get_attribute('tabindex') for i in range(3)] == ['-1', '0', '-1']
+        assert [pages.nth(i).is_visible() for i in range(3)] == [False, True, False]
+
+    @pytest.mark.parametrize('section_id', ('second', 'sec2'))
+    def test_location(self, load_content, section_id):
+        page, tabs, pages = self._load(load_content)
+        # Load the page again with the section referenced by the URI.
+        page.evaluate("section_id => { location.hash = section_id }", section_id)
+        page.reload()
         assert [pages.nth(i).is_visible() for i in range(3)] == [False, True, False]
 
 

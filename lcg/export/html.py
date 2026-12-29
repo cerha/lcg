@@ -1192,7 +1192,12 @@ class HtmlExporter(lcg.Exporter):
     def _export_section(self, context, element):
         g = self._generator
         level = len(element.section_path()) + 1
-        return g.section(self._export_section_container(context, element), id=element.id(),
+        content = self._export_section_container(context, element)
+        positional_id = element.positional_id()
+        if positional_id != element.id():
+            # Additional target for links using the position of the section.
+            content = g.concat(g.span('', id=positional_id), content)
+        return g.section(content, id=element.id(),
                          cls=' '.join(('section', 'section-level-%d' % level,) + element.names()))
 
     def _export_section_container(self, context, element):

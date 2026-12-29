@@ -6,6 +6,17 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
 ## Unreleased
 
+### Common
+- The automatically assigned ids of sections are derived from section titles
+  (`sec-getting-started`) instead of their order (`sec4.1`), so links to
+  them keep working when other sections are added or moved.  Repeated titles
+  have a numeric suffix (`sec-example-2`), see
+  [`Section.id()`](lcg/content.py).  Explicitly defined ids don't change.
+- The ids based on the order remain available as additional link targets in
+  HTML, EPUB and PDF and in links in structured text, so the existing links
+  keep working (see `Section.positional_id()`).  They are now present also
+  in sections with explicitly defined ids.
+
 ### HTML
 - Fixed special characters (such as `&`) escaped twice in the attributes of
   HTML elements with translatable texts (such as `title` or `aria-label`).

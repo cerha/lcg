@@ -2251,11 +2251,13 @@ class LinkTarget(Text):
     """Target of an internal link.
 
     'content' is ignored.  An additional required argument 'name' defines the
-    location name (without the leading '#' character).
+    location name (without the leading '#' character).  The optional argument
+    'alias' defines an additional name of the same location.
 
     """
     content = ''
     name = None
+    alias = None
 
     def init(self):
         super(LinkTarget, self).init()
@@ -2264,9 +2266,13 @@ class LinkTarget(Text):
 
     def _export(self, context):
         exported_text = super(LinkTarget, self)._export(context)
-        context.pdf_context.clear_anchor_reference(self.name)
-        result = '<a name="%s"/>%s' % (self.name, exported_text,)
-        return result
+        # The table of contents refers to the first name, so 'name' must precede 'alias'.
+        names = [self.name]
+        if self.alias and self.alias != self.name:
+            names.append(self.alias)
+        for name in names:
+            context.pdf_context.clear_anchor_reference(name)
+        return ''.join('<a name="%s"/>' % name for name in names) + exported_text
 
 
 class ImageBase(Element):
@@ -3203,9 +3209,10 @@ class PDFExporter(FileExporter, Exporter):
         anchor = element.id()
         if anchor:
             anchor = context.pdf_context.anchor_prefix + anchor
+            alias = context.pdf_context.anchor_prefix + element.positional_id()
 
             def make_link_target(content):
-                return make_element(LinkTarget, name=anchor, content=content.content,
+                return make_element(LinkTarget, name=anchor, alias=alias, content=content.content,
                                     style=content.style, halign=content.halign)
             update_text(content, make_link_target)
         level = pdf_context.heading_level

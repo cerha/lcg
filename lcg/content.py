@@ -35,6 +35,7 @@ the hierarchy of the nodes themselves.
 
 
 import copy
+import itertools
 import re
 import lcg
 
@@ -334,6 +335,7 @@ class Container(Content):
         self._padding = padding
         self._presentation = presentation
         self._contained_resources = None
+        self._section_ids = None
         if self._SUBSEQUENCES:
             assert isinstance(content, (list, tuple)), "Not a sequence: %s" % content
             self._content = tuple([tuple(subseq) for subseq in content])
@@ -374,6 +376,65 @@ class Container(Content):
             elif isinstance(c, Container):
                 result.extend(c.sections())
         return result
+
+    def _contained_section_ids(self):
+        """Return the identifiers of all sections in this container as a dictionary.
+
+        The keys are 'Section' instances from all levels of the hierarchy
+        (including this container itself if it is a section).  The values are
+        pairs of return values of 'Section.id()' and 'Section.positional_id()'.
+
+        Only called for the top level container of the hierarchy, because the
+        identifiers must be unique within the whole page.  The identifiers are
+        computed at once and cached, which is safe, because the content of a
+        container never changes.
+
+        """
+        if self._section_ids is None:
+            positional_ids = {}
+            used = set()
+
+            def scan(content, prefix, numbers):
+                for c in content:
+                    if isinstance(c, (tuple, list)):
+                        scan(c, prefix, numbers)
+                    elif isinstance(c, Anchor):
+                        used.add(c.anchor())
+                    elif isinstance(c, Container):
+                        if c._id is not None:
+                            used.add(c._id)
+                        if isinstance(c, Section):
+                            positional_id = prefix + str(next(numbers))
+                            # The same instance may be present repeatedly.
+                            positional_ids.setdefault(c, positional_id)
+                            scan(c._content, (c._id or positional_id) + '.', itertools.count(1))
+                        else:
+                            scan(c._content, prefix, numbers)
+
+            scan((self,), Section._ID_PREFIX, itertools.count(1))
+            ids = {}
+            automatic = [(section, section._title_id() or positional_id)
+                         for section, positional_id in positional_ids.items()
+                         if section._id is None]
+            # A suffix added to a repeated title must not take the identifier
+            # belonging to another section by its title (such as 'Fee 2').
+            available = set(section_id for section, section_id in automatic) - used
+            used |= available
+            suffixes = {}
+            for section, section_id in automatic:
+                if section_id in available:
+                    available.remove(section_id)
+                    ids[section] = section_id
+                else:
+                    numbers = suffixes.setdefault(section_id, itertools.count(2))
+                    ids[section] = next(x for x in ('%s-%d' % (section_id, n) for n in numbers)
+                                        if x not in used)
+                    used.add(ids[section])
+            self._section_ids = {
+                section: (ids.get(section, section._id), positional_id)
+                for section, positional_id in positional_ids.items()
+            }
+        return self._section_ids
 
     def names(self):
         """Return the tuple of strings passed as 'name' to the constructor."""
@@ -1429,9 +1490,10 @@ class Section(Container):
 
       * Sections can be used as link targets.  You can define section id
         explicitly or it is assigned automatically.  The automatically assigned
-        ids are based on section order and hierarchy, so they will not change
-        across several LCG invocations as long as the hierarchy remains
-        unchanged.
+        ids are based on section titles, so they don't change when other
+        sections are added, moved or renamed (unless the title is repeated
+        within the page).  See 'id()' for details.  Each section can also be
+        referred to by its position, see 'positional_id()'.
 
       * Sections are numbered.  Each section knows its number within its
         container.
@@ -1519,28 +1581,61 @@ class Section(Container):
         """Return unique section identifier as a string.
 
         If 'id' was passed to the constructor, it is used.  Otherwise the
-        identifier is automatically generated.  The generated id is unique
-        within the parent node and does not change if the section structure
-        remains unchanged (external references should work throughout multiple
-        exports in this case).
+        identifier is generated from the section title converted by
+        'lcg.text_to_id()' and prefixed by 'sec-', such as
+        'sec-getting-started' for the title "Getting Started".  The prefix
+        avoids conflicts with the ids of other parts of the output page.
+
+        When the title is repeated within the page (at any level of the
+        section hierarchy), the second and further occurrences in the order of
+        the document have a numeric suffix ('sec-example', 'sec-example-2').
+        Suffixes also avoid conflicts with explicitly defined ids.
+
+        When the title contains no usable characters (such as a title in a
+        non-latin script), the id is based on the section position as
+        described in 'positional_id()'.
+
+        The original (not translated) text of translatable titles is used, so
+        the id is the same in all languages.  On the other hand, the language
+        variants of a node with different titles have different ids.  Define
+        the ids explicitly if links should work across such variants.
+
+        The id depends on the whole content of the page, so it is only final
+        once the section is placed in its final container.
 
         """
-        def section_number(x):
-            container = x.container()
-            while container and not isinstance(container, Section) and container.container():
-                container = container.container()
-            if container:
-                return list(container.sections()).index(x) + 1
-            else:
-                return 1
-        if self._id is None:
-            path = self.section_path()
-            if len(path) >= 2:
-                self._id = path[-2].id() + '.' + str(section_number(self))
-            else:
-                numbers = [str(section_number(x)) for x in path]
-                self._id = self._ID_PREFIX + '.'.join(numbers)
-        return self._id
+        if self._id is not None:
+            return self._id
+        return self._assigned_ids()[0]
+
+    def positional_id(self):
+        """Return the section identifier based on its position as a string.
+
+        The identifier consists of the section numbers within the hierarchy,
+        such as 'sec2.1' for the first subsection of the second section.  The
+        subsections of a section with an explicitly defined id are numbered
+        within this id ('intro.1').  These identifiers were assigned
+        automatically by LCG up to version 0.9.8, so the exporters which
+        support link targets output them in addition to 'id()' to keep the
+        existing links working.  New links should use 'id()', as the position
+        changes when other sections are added or moved.
+
+        The identifier is the same as 'id()' when the title contains no usable
+        characters.  Unlike 'id()', it is not checked for conflicts with
+        explicitly defined ids.
+
+        """
+        return self._assigned_ids()[1]
+
+    def _assigned_ids(self):
+        return self.container_path()[0]._contained_section_ids()[self]
+
+    def _title_id(self):
+        """Return the id derived from the title or None if there is nothing usable in it."""
+        # Use the plain string, as the methods of 'Localizable' are deferred.
+        # Removed characters may leave repeated or outer separators behind.
+        name = re.sub('-+', '-', lcg.text_to_id(str(self._title))).strip('-')
+        return self._ID_PREFIX + '-' + name if name else None
 
     # Temporary backwards compatibility.
     anchor = id

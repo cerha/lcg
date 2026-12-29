@@ -203,15 +203,26 @@ class ContentNode(object):
         return self._children
 
     def find_section(self, lang, section_id):
-        def find(section_id, sections):
+        """Return the section of given id as a 'lcg.Section' instance or None.
+
+        Arguments:
+
+          lang -- language of the searched content (see 'content()').
+          section_id -- section identifier as returned by 'lcg.Section.id()'
+            or 'lcg.Section.positional_id()'.  The former has precedence.
+
+        """
+        def find(sections, method):
             for s in sections:
-                if s.id() == section_id:
+                if method(s) == section_id:
                     return s
-                found = find(section_id, s.sections())
+                found = find(s.sections(), method)
                 if found:
                     return found
             return None
-        return find(section_id, self.content(lang).sections())
+        sections = self.content(lang).sections()
+        return (find(sections, lambda s: s.id())
+                or find(sections, lambda s: s.positional_id()))
 
     def find_node(self, id):
         def find(id, node):

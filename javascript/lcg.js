@@ -434,10 +434,11 @@ lcg.Notebook = class extends lcg.Menu {
         // Get the selected item if the anchor is part of the current location.
         let match = self.location.href.match('#.+')
         if (match) {
-            let parts = self.location.href.split('#', 2)
-            let page = this.element.find('#' + parts[1])
-            if (page.length && page[0]._lcg_notebook_item) {
-                return page[0]._lcg_notebook_item
+            // The id may contain dots, so it can't be used as a selector.
+            let target = document.getElementById(self.location.href.split('#', 2)[1])
+            if (target && this.element[0].contains(target)) {
+                // The positional id of a section belongs to an element directly inside it.
+                return target._lcg_notebook_item || target.parentElement._lcg_notebook_item
             }
         }
     }
