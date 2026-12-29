@@ -108,9 +108,8 @@ page.attr('tabindex','0')
 if(!page.attr('id')){page.attr('id',item.attr('id')+'-tabpanel')}
 item.attr('aria-controls',page.attr('id'))}
 _current_location_selected_item(){let match=self.location.href.match('#.+')
-if(match){let parts=self.location.href.split('#',2)
-let page=this.element.find('#'+parts[1])
-if(page.length&&page[0]._lcg_notebook_item){return page[0]._lcg_notebook_item}}}
+if(match){let target=document.getElementById(self.location.href.split('#',2)[1])
+if(target&&this.element[0].contains(target)){return target._lcg_notebook_item||target.parentElement._lcg_notebook_item}}}
 _last_saved_selected_item(){let cls=this.element.attr('class')
 if(cls){let cookie=lcg.cookies.get(lcg.Notebook._COOKIE)
 if(cookie){let parts=cookie.split(':',2)
@@ -707,6 +706,33 @@ if(!message){return}
 if(this._landed){this._announce(message,alert)}else{this._messages.push({message,alert})}}
 defer(promise){this._deferred.push(promise)}}
 lcg.landing=new lcg.Landing()
+lcg.copy_to_clipboard=function(text){function copy_selection(){const focused=document.activeElement
+const field=document.createElement('textarea')
+field.value=text
+field.readOnly=true
+field.style.position='fixed'
+field.style.opacity='0'
+document.body.append(field)
+field.select()
+const success=document.execCommand('copy')
+field.remove()
+focused?.focus({preventScroll:true})
+if(!success){throw new Error("Copying to clipboard failed")}}
+if(navigator.clipboard){return navigator.clipboard.writeText(text).catch(copy_selection)}
+return new Promise(resolve=>resolve(copy_selection()))}
+lcg.SectionLinks=class{_CONFIRMATION_TIME=2000
+constructor(){document.addEventListener('click',event=>{const button=event.target.closest?.('button.section-link')
+if(button){this._copy(button)}})}
+_copy(button){const _=lcg.gettext('lcg')
+lcg.copy_to_clipboard(new URL(button.dataset.uri,document.baseURI).href).then(()=>this._confirm(button,'ok-icon',_("Link copied"),false),()=>this._confirm(button,'remove-icon',_("The link could not be copied"),true),)}
+_confirm(button,icon,message,alert){const element=button.querySelector('.icon')
+element.className='icon '+icon
+button.classList.add('confirmed')
+lcg.landing.announce(message,alert)
+clearTimeout(button._lcg_confirmation)
+button._lcg_confirmation=setTimeout(()=>{element.className='icon link-icon'
+button.classList.remove('confirmed')},this._CONFIRMATION_TIME)}}
+lcg.section_links=new lcg.SectionLinks()
 lcg.lang=(document.documentElement.lang||navigator.language||'en').split('-')[0]
 lcg.catalogs={}
 lcg.gettext=function(domain){function locale_data(data){const meta=data['']||{}
