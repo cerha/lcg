@@ -2445,6 +2445,84 @@ lcg.Landing = class {
 lcg.landing = new lcg.Landing()
 
 
+lcg.copy_to_clipboard = function (text) {
+    /* Copy given text to the system clipboard.
+     *
+     * Returns a promise, which is rejected when the text can't be copied.
+     * Applications displaying the pages in an embedded browser without access
+     * to the clipboard may replace this function by their own implementation.
+     *
+     */
+    function copy_selection() {
+        // The Clipboard API is not available on pages served by plain HTTP.
+        const focused = document.activeElement
+        const field = document.createElement('textarea')
+        field.value = text
+        field.readOnly = true
+        field.style.position = 'fixed'
+        field.style.opacity = '0'
+        document.body.append(field)
+        field.select()
+        const success = document.execCommand('copy')
+        field.remove()
+        focused?.focus({preventScroll: true})
+        if (!success) {
+            throw new Error("Copying to clipboard failed")
+        }
+    }
+    if (navigator.clipboard) {
+        return navigator.clipboard.writeText(text).catch(copy_selection)
+    }
+    return new Promise(resolve => resolve(copy_selection()))
+}
+
+
+lcg.SectionLinks = class {
+    /* Handle the buttons copying the URL of a section or page to the clipboard.
+     *
+     * The buttons are created by the Python class 'lcg.HtmlExporter' with the
+     * argument 'section_links'.  The events are handled for the whole document,
+     * so one shared instance serves all buttons, including those added later.
+     *
+     */
+
+    _CONFIRMATION_TIME = 2000  // Milliseconds.
+
+    constructor() {
+        document.addEventListener('click', event => {
+            const button = event.target.closest?.('button.section-link')
+            if (button) {
+                this._copy(button)
+            }
+        })
+    }
+
+    _copy(button) {
+        const _ = lcg.gettext('lcg')
+        // The URI may be relative to the current page.
+        lcg.copy_to_clipboard(new URL(button.dataset.uri, document.baseURI).href).then(
+            () => this._confirm(button, 'ok-icon', _("Link copied"), false),
+            () => this._confirm(button, 'remove-icon', _("The link could not be copied"), true),
+        )
+    }
+
+    _confirm(button, icon, message, alert) {
+        const element = button.querySelector('.icon')
+        element.className = 'icon ' + icon
+        button.classList.add('confirmed')
+        lcg.landing.announce(message, alert)
+        clearTimeout(button._lcg_confirmation)
+        button._lcg_confirmation = setTimeout(() => {
+            element.className = 'icon link-icon'
+            button.classList.remove('confirmed')
+        }, this._CONFIRMATION_TIME)
+    }
+
+}
+
+lcg.section_links = new lcg.SectionLinks()
+
+
 // Use the page language (set by the server as the <html> 'lang' attribute) so
 // that JavaScript UI strings are translated consistently with the page content,
 // falling back to the browser language when the attribute is not present.

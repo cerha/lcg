@@ -102,6 +102,7 @@ def load_content(page):
         resources (see 'lcg.ResourceProvider')
       styles -- the file names of the style sheets to link in the page (such
         as 'default.css', found in 'resource_dirs')
+      kwargs -- other arguments of 'lcg.HtmlExporter'
 
     The content is exported as an HTML page served at 'BASE_URI' together
     with its resources.  The function returns the Playwright 'Page' instance
@@ -113,10 +114,10 @@ def load_content(page):
     errors = []
     page.on('pageerror', lambda error: errors.append(error))
 
-    def load(content, lang='en', resource_dirs=(), styles=()):
+    def load(content, lang='en', resource_dirs=(), styles=(), **kwargs):
         node = lcg.ContentNode('index', title='Test', content=content,
                                resource_provider=lcg.ResourceProvider(dirs=resource_dirs))
-        exporter = _Exporter(styles=styles)
+        exporter = _Exporter(styles=styles, **kwargs)
         context = exporter.context(node, lang)
         html = exporter.export(context)
         files = dict((urllib.parse.urljoin(BASE_URI, context.uri(r)), r.src_file())

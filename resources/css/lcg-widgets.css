@@ -130,6 +130,8 @@
     /* Open a related page: an arrow pointing up and to the right in a circle
        (one image, so that the arrow is always centered in the circle). */
     --lcg-open-link-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='8' r='7.4' stroke-width='1.1'/><path d='M5.3 10.7L10.7 5.3M6.2 5.3h4.5v4.5' stroke-width='1.6'/></svg>");
+    /* Link: two connected links of a chain. */
+    --lcg-link-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M6.6 9.4a3 3 0 0 0 4.3 0l2.5-2.5a3 3 0 0 0-4.3-4.3l-.9.9'/><path d='M9.4 6.6a3 3 0 0 0-4.3 0L2.6 9.1a3 3 0 0 0 4.3 4.3l.9-.9'/></svg>");
     /* Close: a small cross (with a wider padding than 'remove'). */
     --lcg-close-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 3.5l5 5M8.5 3.5l-5 5'/></svg>");
 }
@@ -141,7 +143,8 @@
 .download-icon, .publish-icon, .upload-icon, .reply-icon, .quote-icon, .feed-icon,
 .print-icon, .loading-icon,
 .play-icon, .pause-icon, .fast-forward-icon, .rewind-icon, .volume-down-icon, .volume-up-icon,
-.arrow-left-icon, .arrow-right-icon, .arrow-up-icon, .arrow-down-icon, .open-link-icon {
+.arrow-left-icon, .arrow-right-icon, .arrow-up-icon, .arrow-down-icon, .open-link-icon,
+.link-icon {
     display: inline-block;
     width: 1em;
     height: 1em;
@@ -326,6 +329,10 @@
 .open-link-icon {
     -webkit-mask-image: var(--lcg-open-link-icon);
     mask-image: var(--lcg-open-link-icon);
+}
+.link-icon {
+    -webkit-mask-image: var(--lcg-link-icon);
+    mask-image: var(--lcg-link-icon);
 }
 /* The message icons have their own colors and a larger size by default. */
 .info-icon, .success-icon, .error-icon, .warning-icon {
@@ -899,10 +906,60 @@
 }
 .collapsible-section-widget.expanded > div > div > div > .collapsible-section-heading .icon,
 .collapsible-section-widget.expanded > section > div > div > .collapsible-section-heading .icon,
+.collapsible-section-widget.expanded > section > div > div > .linked-heading > .collapsible-section-heading .icon,
 .collapsible-pane-widget.expanded > .pane-title .icon {
     /* Collapse: a down pointing triangle. */
     -webkit-mask-image: var(--lcg-triangle-down-icon);
     mask-image: var(--lcg-triangle-down-icon);
+}
+
+/* Headings with a button copying the URL of the section or page */
+
+.linked-heading {
+    /* The button is positioned right after the title without influencing the
+       margins of the heading. */
+    position: relative;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    padding-right: 2.2em;
+}
+.section-link {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto 0;
+    /* The minimal target size recommended by WCAG. */
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #555;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+}
+.section-heading:hover .section-link, .linked-heading:hover .section-link,
+.section-link:focus-visible, .section-link.confirmed {
+    opacity: 1;
+}
+.section-link:hover {
+    background-color: rgba(0, 0, 0, .07);
+    color: #000;
+}
+@media (hover: none) {
+    .section-link {
+        opacity: 1;
+    }
+}
+@media print {
+    .section-link {
+        display: none;
+    }
 }
 
 /* Audio player displayed at the bottom of the page. */

@@ -816,10 +816,17 @@ class HtmlExporter(lcg.Exporter):
           allow_svg: if True (the default), SVG content will be included in
             HTML directly.  If False, SVG content will be converted to PNG and
             embedded in HTML as an image (requires cairosvg to be installed).
+          section_links: if True, section headings are followed by a button
+            copying the URL of the section to the clipboard (to refer to the
+            section from other documents).  The main heading of the page has
+            the same button copying the URL of the page.  The button is
+            displayed when the mouse is over the heading or when it receives
+            the keyboard focus.
 
         """
         self._generator = self.Generator(sorted_attributes=kwargs.pop('sorted_attributes', False))
         self._allow_svg = kwargs.pop('allow_svg', True)
+        self._section_links = kwargs.pop('section_links', False)
         self._gettext_domains = {}
         self._gettext_catalogs = {}
         super(HtmlExporter, self).__init__(*args, **kwargs)
@@ -964,7 +971,32 @@ class HtmlExporter(lcg.Exporter):
         return result
 
     def _heading(self, context):
-        return self._generator.h1(context.node().title())
+        node = context.node()
+        heading = self._generator.h1(node.title())
+        if self._section_links and node.title().strip():
+            return self._linked_heading(context, heading, node,
+                                        _("Copy link to page %s", node.title()))
+        return heading
+
+    def _linked_heading(self, context, heading, target, label):
+        """Return the exported 'heading' with a button copying the URL of 'target'.
+
+        Arguments:
+
+          target -- 'lcg.Section' or 'lcg.ContentNode' instance.
+          label -- accessible name of the button.
+
+        """
+        for resource in ('jquery.min.js', 'jed.min.js', 'lcg.js', 'lcg-widgets.css'):
+            context.resource(resource)
+        g = self._generator
+        # The button is outside the heading to not become a part of its text for
+        # screen readers.  It is controlled by 'lcg.SectionLinks' in lcg.js.
+        return g.div((
+            heading,
+            g.button(g.span('', cls='icon link-icon'), type='button', cls='section-link',
+                     title=_("Copy link"), data_uri=context.uri(target), aria_label=label),
+        ), cls='linked-heading')
 
     def _language_selection(self, context):
         g = context._generator
@@ -1200,6 +1232,15 @@ class HtmlExporter(lcg.Exporter):
         return g.section(content, id=element.id(),
                          cls=' '.join(('section', 'section-level-%d' % level,) + element.names()))
 
+    def _section_heading(self, context, element, heading):
+        """Return the exported 'heading' with a button copying the section URL if enabled."""
+        # The headings of notebook tabs are replaced by the tabs.
+        if (not self._section_links or not element.title().strip()
+                or isinstance(element.container(), lcg.Notebook)):
+            return heading
+        return self._linked_heading(context, heading, element,
+                                    _("Copy link to section %s", element.title()))
+
     def _export_section_container(self, context, element):
         context.position_info.append(element.title())
         try:
@@ -1233,7 +1274,8 @@ class HtmlExporter(lcg.Exporter):
             attr['cls'] = 'section-container section-level-%d' % level
             attr['id'] = None
             return g.div(
-                (g.div(g.h(exported_heading, level, lang=lang),
+                (g.div(self._section_heading(context, element,
+                                             g.h(exported_heading, level, lang=lang)),
                        cls='section-heading section-level-%d' % level),
                  g.div(g.div(self._exported_container_content(context, element),
                              cls='section-content-wrapper'),

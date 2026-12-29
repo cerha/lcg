@@ -1326,6 +1326,43 @@ class HtmlExport(unittest.TestCase):
                 '<span class="section-labels"><span class="section-label">new</span> '
                 '<strong>&lt;x&gt;</strong></span></h2>') in html
 
+    def test_section_links(self):
+        def export(content, **kwargs):
+            node = lcg.ContentNode('t', content=lcg.Container(content),
+                                   resource_provider=lcg.ResourceProvider())
+            exporter = lcg.HtmlExporter(sorted_attributes=True, **kwargs)
+            context = exporter.context(node, 'en')
+            return node, context.localize(node.content('en').export(context))
+        section = lcg.Section('A & B', lcg.p('x'))
+        assert 'section-link' not in export([section])[1]
+        node, html = export([section], section_links=True)
+        # The button is not a part of the heading.
+        assert ('<div class="linked-heading"><h2>A &amp; B</h2>'
+                '<button aria-label="Copy link to section A &amp; B" class="section-link"'
+                ' data-uri="t#sec-a-b" title="Copy link" type="button">'
+                '<span class="icon link-icon"></span></button></div>') in html
+        assert 'lcg.js' in [r.filename() for r in node.resources()]
+        # The headings of tabs are not displayed and an empty heading has nothing to refer to.
+        for content in (lcg.Notebook([lcg.Section('A', lcg.p('x'))]),
+                        lcg.Section('', lcg.p('x'))):
+            assert '<button' not in export([content], section_links=True)[1]
+
+    def test_page_link(self):
+        def export(title, **kwargs):
+            node = lcg.ContentNode('t', title=title, content=lcg.p('x'),
+                                   resource_provider=lcg.ResourceProvider())
+            exporter = lcg.HtmlExporter(sorted_attributes=True, **kwargs)
+            context = exporter.context(node, 'en')
+            return context.localize(exporter.export(context))
+        assert '<button' not in export('A & B')
+        html = export('A & B', section_links=True)
+        assert ('<div class="linked-heading"><h1>A &amp; B</h1>'
+                '<button aria-label="Copy link to page A &amp; B" class="section-link"'
+                ' data-uri="t" title="Copy link" type="button">'
+                '<span class="icon link-icon"></span></button></div>') in html
+        assert 'lcg.js' in html.split('</head>')[0]
+        assert '<button' not in export('', section_links=True)
+
     def test_generator(self):
         g = lcg.HtmlGenerator(sorted_attributes=True)
         # Tags with trivial export.
@@ -3295,6 +3332,47 @@ def test_collapsible_pane_margins_in_browser(load_content):
         return (i.top + i.bottom) / 2 - (r.top + r.bottom) / 2;
     }''')
     assert abs(offset) < 0.1
+
+
+@pytest.mark.browser
+class TestSectionLinksInBrowser:
+
+    def _load(self, load_content):
+        page = load_content(lcg.Section('Intro', lcg.p('x')), section_links=True,
+                            resource_dirs=browser_resource_dirs + (
+                                os.path.join(os.path.dirname(__file__), '..', 'resources', 'css'),
+                            ))
+        return page, page.get_by_role('button', name='Copy link to section Intro')
+
+    def test_copy(self, load_content):
+        page, button = self._load(load_content)
+        page.evaluate("""() => {
+            window.copied = []
+            lcg.copy_to_clipboard = async text => { window.copied.push(text) }
+        }""")
+        button.focus()
+        page.keyboard.press('Enter')
+        playwright.sync_api.expect(page.get_by_role('status')).to_have_text('Link copied')
+        assert page.evaluate('() => window.copied') == [lcg.testing.BASE_URI + 'index#sec-intro']
+        playwright.sync_api.expect(button).to_be_focused()
+
+    def test_failure(self, load_content):
+        page, button = self._load(load_content)
+        page.evaluate("() => { lcg.copy_to_clipboard = async text => { throw new Error() } }")
+        button.click()
+        playwright.sync_api.expect(page.get_by_role('alert')).to_have_text(
+            'The link could not be copied')
+
+    def test_visibility(self, load_content):
+        page, button = self._load(load_content)
+
+        def opacity():
+            return button.evaluate('e => getComputedStyle(e).opacity')
+        assert opacity() == '0'
+        page.get_by_role('heading', name='Intro').hover()
+        assert opacity() == '1'
+        page.mouse.move(0, 0)
+        assert opacity() == '0'
 
 
 @pytest.mark.browser

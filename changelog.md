@@ -18,6 +18,13 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   in sections with explicitly defined ids.
 
 ### HTML
+- `HtmlExporter` has the new argument `section_links`: section headings are
+  followed by a button copying the URL of the section to the clipboard,
+  displayed on mouse hover and keyboard focus.  The main heading of the page
+  has a button copying the URL of the page.  Off by default.
+  Applications with an embedded browser may replace the JavaScript function
+  `lcg.copy_to_clipboard()`.
+- New icon `link-icon` (links of a chain).
 - Fixed special characters (such as `&`) escaped twice in the attributes of
   HTML elements with translatable texts (such as `title` or `aria-label`).
 
