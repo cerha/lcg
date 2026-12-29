@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 12:18+0100\n"
+"POT-Creation-Date: 2026-12-29 21:13+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Vágnerová <s.vagnerova@mujmail.cz>\n"
 "Language-Team: \n"
@@ -11,13 +11,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../javascript/lcg.js:1744
+#: ../javascript/lcg.js:1745
 #, python-format
 msgid "%(position)s of %(duration)s"
 msgstr ""
 
-#: ../javascript/lcg.js:1748
+#: ../javascript/lcg.js:1749
 msgid "Playback position"
+msgstr ""
+
+#: ../javascript/lcg.js:2504
+msgid "Link copied"
+msgstr ""
+
+#: ../javascript/lcg.js:2505
+msgid "The link could not be copied"
 msgstr ""
 
 #. Abbreviation for a million (10 ** 6).
@@ -1808,11 +1816,11 @@ msgstr "Noe"
 msgid "Dec"
 msgstr "Dec"
 
-#: ../lcg/widgets.py:246
+#: ../lcg/export/html.py:1364 ../lcg/widgets.py:246
 msgid "Expand"
 msgstr ""
 
-#: ../lcg/widgets.py:246
+#: ../lcg/export/html.py:1365 ../lcg/widgets.py:246
 msgid "Collapse"
 msgstr ""
 
@@ -1881,63 +1889,77 @@ msgstr ""
 msgid "%s: file copied."
 msgstr ""
 
-#: ../lcg/export/html.py:994
+#: ../lcg/export/html.py:978
+#, python-format
+msgid "Copy link to page %s"
+msgstr ""
+
+#: ../lcg/export/html.py:998
+msgid "Copy link"
+msgstr ""
+
+#: ../lcg/export/html.py:1027
 msgid "Choose your language:"
 msgstr "Alege limba:"
 
-#: ../lcg/export/html.py:1477
-msgid "Video"
-msgstr ""
-
-#: ../lcg/export/html.py:1533
-msgid "Play"
-msgstr ""
-
-#: ../lcg/export/html.py:1533
-msgid "Pause"
-msgstr ""
-
-#: ../lcg/export/html.py:1534
-msgid "Rewind"
-msgstr ""
-
-#: ../lcg/export/html.py:1535
-msgid "Fast Forward"
-msgstr ""
-
-#: ../lcg/export/html.py:1542 ../lcg/export/html.py:1543
-msgid "Current position"
-msgstr ""
-
-#: ../lcg/export/html.py:1546 ../lcg/export/html.py:1547
-msgid "Remaining time"
-msgstr ""
-
-#: ../lcg/export/html.py:1548
-msgid "Total time"
-msgstr ""
-
-#: ../lcg/export/html.py:1554
-msgid "Volume"
-msgstr ""
-
-#: ../lcg/export/html.py:1558
-msgid "Volume Down"
+#: ../lcg/export/html.py:1242
+#, python-format
+msgid "Copy link to section %s"
 msgstr ""
 
 #: ../lcg/export/html.py:1559
+msgid "Video"
+msgstr ""
+
+#: ../lcg/export/html.py:1615
+msgid "Play"
+msgstr ""
+
+#: ../lcg/export/html.py:1615
+msgid "Pause"
+msgstr ""
+
+#: ../lcg/export/html.py:1616
+msgid "Rewind"
+msgstr ""
+
+#: ../lcg/export/html.py:1617
+msgid "Fast Forward"
+msgstr ""
+
+#: ../lcg/export/html.py:1624 ../lcg/export/html.py:1625
+msgid "Current position"
+msgstr ""
+
+#: ../lcg/export/html.py:1628 ../lcg/export/html.py:1629
+msgid "Remaining time"
+msgstr ""
+
+#: ../lcg/export/html.py:1630
+msgid "Total time"
+msgstr ""
+
+#: ../lcg/export/html.py:1636
+msgid "Volume"
+msgstr ""
+
+#: ../lcg/export/html.py:1640
+msgid "Volume Down"
+msgstr ""
+
+#: ../lcg/export/html.py:1641
 msgid "Volume Up"
 msgstr ""
 
-#: ../lcg/export/html.py:1566
+#: ../lcg/export/html.py:1648
 msgid "Player"
 msgstr ""
 
-#: ../lcg/export/html.py:1569
+#: ../lcg/export/html.py:1651
 msgid "Update Required:"
 msgstr ""
 
-#: ../lcg/export/html.py:1570
+#: ../lcg/export/html.py:1652
 #, python-format
 msgid ""
 "To play audio you will need to either update your browser to a recent "
@@ -1947,34 +1969,34 @@ msgstr ""
 #. Label used instead of a link when the target does not exist.  For
 #. example sequential navigation may contain: "Previous: Introduction, Next:
 #. None".
-#: ../lcg/export/html.py:1755
+#: ../lcg/export/html.py:1837
 msgid "None"
 msgstr "Nu este"
 
-#: ../lcg/export/html.py:1757
+#: ../lcg/export/html.py:1839
 msgid "You are here:"
 msgstr "Vă aflaţi aici:"
 
 #. Label of a link to the next page in sequential navigation.
-#: ../lcg/export/html.py:1761
+#: ../lcg/export/html.py:1843
 msgid "Next"
 msgstr "Următorul"
 
 #. Label of a link to the next page in sequential navigation.
-#: ../lcg/export/html.py:1763
+#: ../lcg/export/html.py:1845
 msgid "Previous"
 msgstr "Anterior"
 
-#: ../lcg/export/pdf.py:2324 ../lcg/export/pdf.py:2392
+#: ../lcg/export/pdf.py:2330 ../lcg/export/pdf.py:2398
 #, python-format
 msgid "Missing image: %s"
 msgstr ""
 
-#: ../lcg/export/pdf.py:2967
+#: ../lcg/export/pdf.py:2973
 msgid "Page content extremely large, giving up"
 msgstr ""
 
-#: ../lcg/export/pdf.py:2968
+#: ../lcg/export/pdf.py:2974
 #, python-format
 msgid "Page content too large, reducing it by %s"
 msgstr ""

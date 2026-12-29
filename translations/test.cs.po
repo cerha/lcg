@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.3\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 12:18+0100\n"
+"POT-Creation-Date: 2026-12-29 21:13+0100\n"
 "PO-Revision-Date: 2022-07-30 20:39+0200\n"
 "Last-Translator: Tomas Cerha <cerha@brailcom.org>\n"
 "Language-Team: Czech <lcg@lists.freebsoft.org>\n"
@@ -17,42 +17,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 
-#: ../lcg/test.py:123 ../lcg/test.py:133
+#: ../lcg/test.py:124 ../lcg/test.py:134
 #, python-format
 msgid "His name is \"%s\""
 msgstr "Jmenuje se \"%s\""
 
-#: ../lcg/test.py:123 ../lcg/test.py:126 ../lcg/test.py:133 ../lcg/test.py:137
-#: ../lcg/test.py:405
+#: ../lcg/test.py:124 ../lcg/test.py:127 ../lcg/test.py:134 ../lcg/test.py:138
+#: ../lcg/test.py:406
 msgid "Bob"
 msgstr "Bobik"
 
-#: ../lcg/test.py:126 ../lcg/test.py:137 ../lcg/test.py:405
+#: ../lcg/test.py:127 ../lcg/test.py:138 ../lcg/test.py:406
 msgid "Joe"
 msgstr "Pepa"
 
-#: ../lcg/test.py:151
+#: ../lcg/test.py:152
 msgctxt "dont translete this msg"
 msgid "untranslated"
 msgstr ""
 
-#: ../lcg/test.py:152 ../lcg/test.py:413 ../lcg/test.py:416
+#: ../lcg/test.py:153 ../lcg/test.py:414 ../lcg/test.py:417
 msgctxt "verb"
 msgid "force"
 msgstr "donutit"
 
-#: ../lcg/test.py:153 ../lcg/test.py:417
+#: ../lcg/test.py:154 ../lcg/test.py:418
 msgctxt "noun"
 msgid "force"
 msgstr "síla"
 
-#: ../lcg/test.py:190
+#: ../lcg/test.py:191
 #, python-format
 msgid "post #%s"
 msgstr "příspěvek #%s"
 
-#: ../lcg/test.py:208 ../lcg/test.py:227 ../lcg/test.py:418 ../lcg/test.py:419
-#: ../lcg/test.py:420
+#: ../lcg/test.py:209 ../lcg/test.py:228 ../lcg/test.py:419 ../lcg/test.py:420
+#: ../lcg/test.py:421
 #, python-format
 msgid "I have %d problem."
 msgid_plural "I have %d problems."
@@ -60,7 +60,7 @@ msgstr[0] "Mám %d problém."
 msgstr[1] "Mám %d problémy."
 msgstr[2] "Mám %d problémů."
 
-#: ../lcg/test.py:217 ../lcg/test.py:232
+#: ../lcg/test.py:218 ../lcg/test.py:233
 #, python-format
 msgid "%(n)d record found in table %(name)s."
 msgid_plural "%(n)d records found in table %(name)s."
@@ -68,7 +68,25 @@ msgstr[0] "%(n)d záznam nalezen v tabulce %(name)s."
 msgstr[1] "%(n)d záznamy nalezeny v tabulce %(name)s."
 msgstr[2] "%(n)d záznamů nalezeno v tabulce %(name)s."
 
-#: ../lcg/test.py:405
+#: ../lcg/test.py:406
 #, python-format
 msgid "%(name1)s is smarter than %(name2)s."
 msgstr "%(name1)s je chytřejší než %(name2)s."
+
+#: ../lcg/test.py:1415
+#, python-format
+msgid "X %s"
+msgstr ""
+
+#: ../lcg/test.py:1415
+#, python-format
+msgid "X %(x)s"
+msgstr ""
+
+#: ../lcg/test.py:1416
+msgid "X"
+msgstr ""
+
+#: ../lcg/test.py:1416
+msgid "X A & \"B\""
+msgstr ""
