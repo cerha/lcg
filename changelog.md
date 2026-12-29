@@ -4,7 +4,7 @@ All notable user visible changes to LCG.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
-## Unreleased
+## 0.9.9 (2026-12-29)
 
 ### Common
 - The automatically assigned ids of sections are derived from section titles
