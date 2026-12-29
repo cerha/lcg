@@ -189,7 +189,8 @@ class HtmlGenerator(object):
                 elif isinstance(value, int):
                     str_value = '"%d"' % value
                 elif isinstance(value, lcg.Localizable):
-                    str_value = value.transform(saxutils.quoteattr)
+                    # Mark the result as escaped to avoid escaping it again.
+                    str_value = value.transform(lambda x: self.noescape(saxutils.quoteattr(x)))
                     dirty = True
                 else:
                     str_value = self.noescape(saxutils.quoteattr(value))

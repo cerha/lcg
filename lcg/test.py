@@ -1163,6 +1163,14 @@ class HtmlExport(unittest.TestCase):
             '<option class="c" disabled="disabled" value="x">X</option>')
         assert g.optgroup([], label='aa') == '<optgroup label="aa"></optgroup>'
 
+    def test_localizable_attributes(self):
+        g = lcg.HtmlGenerator()
+        localizer = lcg.Localizer('en')
+        for title in (_("X %s", 'A & "B"'), _("X %(x)s", x='A & "B"'),
+                      lcg.concat(_("X"), ' A & "B"'), _('X A & "B"'), 'X A & "B"'):
+            assert localizer.localize(g.span('', title=title)) == (
+                "<span title='X A &amp; \"B\"'></span>")
+
     def test_uri(self):
         g = lcg.HtmlGenerator()
         assert g.uri('/a b') == '/a%20b'
